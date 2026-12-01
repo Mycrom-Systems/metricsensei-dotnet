@@ -1,0 +1,24 @@
+# Runs this package's tests: on every push to a branch, on every pull request, and from publish.yml before a
+# release. Tested on: .NET 8, the version the package targets.
+# Every Metric Sensei SDK has this same workflow, with its own language's steps.
+# Generated from ms-api scripts/sdkgen/templates/csharp/github/: change it there, never in the SDK repository.
+name: test
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dotnet: ["10.0.x"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+      - run: dotnet test tests/MetricSensei.Tests

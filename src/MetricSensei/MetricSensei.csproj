@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Metric Sensei SDK for .NET (NuGet package MetricSensei). -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>12</LangVersion>
+    <RootNamespace>MetricSensei</RootNamespace>
+    <PackageId>MetricSensei</PackageId>
+    <Version>2026.1130.1</Version>
+    <Authors>Mycrom Systems Engineering</Authors>
+    <Company>Mycrom Systems</Company>
+    <Description>The Metric Sensei Admin API and API/MCP Gateway for .NET: one method per operation, API keys that renew their own short-lived tokens, signed requests, retries, paging and job polling.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>metricsensei;analytics;marketing;api;mcp</PackageTags>
+    <RepositoryUrl>https://github.com/mycrom-systems/metricsensei-dotnet</RepositoryUrl>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="MetricSensei.Tests" />
+  </ItemGroup>
+</Project>

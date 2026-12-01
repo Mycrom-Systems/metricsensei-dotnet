@@ -1,0 +1,46 @@
+# Publishes this package to NuGet when a tag v<version> is pushed.
+# ms-core's scripts/publish-packages.py pushes that tag after a prod release changed the package (it regenerates
+# all six SDKs from the public API contracts and runs their tests first). Every Metric Sensei SDK has this same workflow: test.yml first, then one publish job.
+# Generated from ms-api scripts/sdkgen/templates/csharp/github/: change it there, never in the SDK repository.
+#
+# NuGet trusted publishing: NuGet swaps GitHub's short-lived OIDC token from this workflow for a one-hour API key,
+# so no NuGet key is stored anywhere. Needs the trusted publishing policy on nuget.org (this repository, workflow
+# publish.yml, environment nuget) and the repository variable NUGET_USER (the nuget.org account that owns the
+# package).
+#
+# Runs only once the repository variable PUBLISH_ENABLED is "true"; before that a tag publishes nothing. Run it by
+# hand on such a tag later: Actions > publish > Run workflow > Use workflow from: the tag.
+name: publish
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    if: ${{ vars.PUBLISH_ENABLED == 'true' }}
+    uses: ./.github/workflows/test.yml
+  publish:
+    needs: test
+    if: ${{ vars.PUBLISH_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - name: Tag matches the package version
+        run: |
+          v="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/MetricSensei/MetricSensei.csproj)"
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != package version $v"; exit 1; }
+      - run: dotnet pack src/MetricSensei -c Release -o out
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        id: login
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - run: dotnet nuget push "out/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json
