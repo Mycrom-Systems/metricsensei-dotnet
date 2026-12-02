@@ -4410,6 +4410,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("DELETE", "/clients/{client}/tracked-sites/{website}/proxy", "p:client", "p:website"), args, options, cancellationToken);
 
     /// <summary>
+    /// Check that a website's first-party proxy works
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/tracked-sites/{website}/proxy/check
+    /// </para>
+    /// <para>
+    /// Arguments: client, website.
+    /// </para>
+    /// </remarks>
+    public Task<Response> CheckSiteProxyAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/proxy/check", "p:client", "p:website"), args, options, cancellationToken);
+
+    /// <summary>
     /// Everything we know about one visitor, person or household
     /// </summary>
     /// <remarks>
