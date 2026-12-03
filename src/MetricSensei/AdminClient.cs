@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace MetricSensei;
 
 /// <summary>
-/// The Metric Sensei Admin API (version 2026-11-30): clients, people, data sources, connections,
+/// The Metric Sensei Admin API (version 2026-12-03): clients, people, data sources, connections,
 /// tracking, billing views and the paid services' operations, one method per operation. Every call acts
 /// as the person the key belongs to.
 /// </summary>
@@ -18,7 +18,7 @@ public sealed class AdminClient : BaseClient
     public const string DefaultBaseUrl = "https://api.metricsensei.com";
 
     /// <summary>The API version this package was made for.</summary>
-    public const string ApiVersion = "2026-11-30";
+    public const string ApiVersion = "2026-12-03";
 
     /// <summary>A client with these options (none: signed in from the environment, METRICSENSEI_KEY_ID and METRICSENSEI_SECRET).</summary>
     public AdminClient(ClientOptions? options = null)
@@ -10208,6 +10208,21 @@ public sealed class AdminClient : BaseClient
     public IAsyncEnumerable<JsonNode?> IterConversionDestinationsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         PaginateAsync(p => ListConversionDestinationsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Get how each ad platform took the conversions sent
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/conversions/match-health
+    /// </para>
+    /// <para>
+    /// Arguments: client, days, platform, rule, quality, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetConversionMatchHealthAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/conversions/match-health", "p:client", "q:days", "q:platform", "q:rule", "q:quality", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Get a client's offline conversions summary
