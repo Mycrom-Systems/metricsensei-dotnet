@@ -13,7 +13,7 @@ beyond .NET itself. .NET 10 or newer; every client is safe to share between thre
 
 ## Install
 
-    dotnet add package MetricSensei --version 2026.1203.0
+    dotnet add package MetricSensei --version 2026.1203.1
 
 ## Five-minute quickstart
 
