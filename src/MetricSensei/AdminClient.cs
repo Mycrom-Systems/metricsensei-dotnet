@@ -677,12 +677,12 @@ public sealed class AdminClient : BaseClient
     /// GET /agencies/{agency}/rollup/{service}
     /// </para>
     /// <para>
-    /// Arguments: agency, service, days, label, clients, fields.
+    /// Arguments: agency, service, days, view, label, clients, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAgencyServiceRollupAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/agencies/{agency}/rollup/{service}", "p:agency", "p:service", "q:days", "q:label", "q:clients", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/rollup/{service}", "p:agency", "p:service", "q:days", "q:view", "q:label", "q:clients", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Run one safe action on several of an agency's clients
@@ -1268,6 +1268,21 @@ public sealed class AdminClient : BaseClient
     public Task<Response> GetShopifyThemeEmbedAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("GET", "/clients/{client}/data-sources/{data_source}/shopify-tracking/embed", "p:client", "p:data_source", "q:check", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// The Metric Sensei custom pixel for a Shopify store on its own custom app
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/data-sources/{data_source}/shopify-tracking/custom-pixel
+    /// </para>
+    /// <para>
+    /// Arguments: client, data_source, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetShopifyCustomPixelAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/data-sources/{data_source}/shopify-tracking/custom-pixel", "p:client", "p:data_source", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Whether Blazeo is sending leads to a Blazeo data source
@@ -2380,19 +2395,19 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("POST", "/clients/{client}/data-sources/{data_source}/setup/accounts/check", "p:client", "p:data_source", "b:full", "key"), args, options, cancellationToken);
 
     /// <summary>
-    /// Mark a client as not eligible for Customer Match
+    /// Save a client's Customer Match choice
     /// </summary>
     /// <remarks>
     /// <para>
     /// PUT /clients/{client}/data-sources/{data_source}/customer-match
     /// </para>
     /// <para>
-    /// Arguments: client, data_source, not_eligible.
+    /// Arguments: client, data_source, terms, not_eligible.
     /// </para>
     /// </remarks>
     public Task<Response> SetDataSourceCustomerMatchAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PUT", "/clients/{client}/data-sources/{data_source}/customer-match", "p:client", "p:data_source", "b:not_eligible"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PUT", "/clients/{client}/data-sources/{data_source}/customer-match", "p:client", "p:data_source", "b:terms", "b:not_eligible"), args, options, cancellationToken);
 
     /// <summary>
     /// Save a data source's accounts and website links
@@ -7470,6 +7485,36 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("POST", "/clients/{client}/optimizer/sites/{website}/speed/test", "p:client", "p:website", "b:page", "key"), args, options, cancellationToken);
 
     /// <summary>
+    /// Compare speed with the pages ranking above you
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/optimizer/sites/{website}/speed/rivals
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetOptimizerRivalSpeedAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/optimizer/sites/{website}/speed/rivals", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Compare speed with the pages above you now
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/optimizer/sites/{website}/speed/rivals
+    /// </para>
+    /// <para>
+    /// Arguments: client, website.
+    /// </para>
+    /// </remarks>
+    public Task<Response> CompareOptimizerRivalSpeedAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/optimizer/sites/{website}/speed/rivals", "p:client", "p:website", "key"), args, options, cancellationToken);
+
+    /// <summary>
     /// List the fixes applied to a website
     /// </summary>
     /// <remarks>
@@ -11037,12 +11082,12 @@ public sealed class AdminClient : BaseClient
     /// POST /clients/{client}/seo/keyword-ideas
     /// </para>
     /// <para>
-    /// Arguments: client, seed, kind, domain, min_volume, max_volume, min_difficulty, max_difficulty, min_cpc, max_cpc, intent, serp_feature, min_words, max_words, include, exclude, limit, location_code, language_code, project_id, confirm.
+    /// Arguments: client, seed, kind, domain, min_volume, max_volume, min_difficulty, max_difficulty, min_cpc, max_cpc, intent, serp_feature, min_words, max_words, include, exclude, easy_win, limit, location_code, language_code, project_id, confirm.
     /// </para>
     /// </remarks>
     public Task<Response> SeoKeywordIdeasAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/clients/{client}/seo/keyword-ideas", "p:client", "b:seed", "b:kind", "b:domain", "b:min_volume", "b:max_volume", "b:min_difficulty", "b:max_difficulty", "b:min_cpc", "b:max_cpc", "b:intent", "b:serp_feature", "b:min_words", "b:max_words", "b:include", "b:exclude", "b:limit", "b:location_code", "b:language_code", "b:project_id", "b:confirm", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/clients/{client}/seo/keyword-ideas", "p:client", "b:seed", "b:kind", "b:domain", "b:min_volume", "b:max_volume", "b:min_difficulty", "b:max_difficulty", "b:min_cpc", "b:max_cpc", "b:intent", "b:serp_feature", "b:min_words", "b:max_words", "b:include", "b:exclude", "b:easy_win", "b:limit", "b:location_code", "b:language_code", "b:project_id", "b:confirm", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Live search results
@@ -11283,6 +11328,51 @@ public sealed class AdminClient : BaseClient
     public Task<Response> SeoBrokenBacklinksAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("POST", "/clients/{client}/seo/broken-backlinks", "p:client", "b:domain", "b:limit", "b:project_id", "b:confirm", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Broken linked pages
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/seo/broken-linked-pages
+    /// </para>
+    /// <para>
+    /// Arguments: client, project_id, site_id, month, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SeoBrokenLinkedPagesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/seo/broken-linked-pages", "p:client", "q:project_id", "q:site_id", "q:month", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Pages above you
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/seo/speed-rivals
+    /// </para>
+    /// <para>
+    /// Arguments: client, project_id, site_id, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SeoSpeedRivalsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/seo/speed-rivals", "p:client", "q:project_id", "q:site_id", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Check broken linked pages again
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/seo/check-broken-linked-pages
+    /// </para>
+    /// <para>
+    /// Arguments: client, project_id.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SeoCheckBrokenLinkedPagesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/seo/check-broken-linked-pages", "p:client", "b:project_id", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Backlink gap
