@@ -7,7 +7,7 @@
     <LangVersion>12</LangVersion>
     <RootNamespace>MetricSensei</RootNamespace>
     <PackageId>MetricSensei</PackageId>
-    <Version>2026.1203.2</Version>
+    <Version>2026.1203.3</Version>
     <Authors>Mycrom Systems Engineering</Authors>
     <Company>Mycrom Systems</Company>
     <Description>The Metric Sensei Admin API and API/MCP Gateway for .NET: one method per operation, API keys that renew their own short-lived tokens, signed requests, retries, paging and job polling.</Description>
