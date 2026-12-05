@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 namespace MetricSensei;
 
 /// <summary>
-/// The Metric Sensei API/MCP Gateway (version 2026-11-21): a client's connected data, read
+/// The Metric Sensei API/MCP Gateway (version 2026-12-05): a client's connected data, read
 /// through tools. Name the client with ClientOptions' Client when the key isn't limited to one client.
 /// </summary>
 public sealed class GatewayClient : BaseClient
@@ -17,7 +17,7 @@ public sealed class GatewayClient : BaseClient
     public const string DefaultBaseUrl = "https://gateway.api.metricsensei.com";
 
     /// <summary>The API version this package was made for.</summary>
-    public const string ApiVersion = "2026-11-21";
+    public const string ApiVersion = "2026-12-05";
 
     /// <summary>A client with these options (none: signed in from the environment, METRICSENSEI_KEY_ID and METRICSENSEI_SECRET).</summary>
     public GatewayClient(ClientOptions? options = null)
