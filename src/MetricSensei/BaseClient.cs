@@ -38,7 +38,7 @@ public abstract class BaseClient
     public const string IdempotencyHeader = "Idempotency-Key";
 
     /// <summary>The version of this package.</summary>
-    public const string SdkVersion = "2026.1205.6";
+    public const string SdkVersion = "2026.1205.7";
 
     private static readonly TimeSpan MaxRetryWait = TimeSpan.FromSeconds(60);
     private static readonly HashSet<string> LocalHosts = new() { "localhost", "127.0.0.1", "::1", "[::1]" };
