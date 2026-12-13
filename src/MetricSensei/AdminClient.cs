@@ -197,12 +197,12 @@ public sealed class AdminClient : BaseClient
     /// PUT /me/notifications
     /// </para>
     /// <para>
-    /// Arguments: setup_digest, maintenance, change_notices.
+    /// Arguments: setup_digest, maintenance, change_notices, task_emails.
     /// </para>
     /// </remarks>
     public Task<Response> SetMyNotificationsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PUT", "/me/notifications", "b:setup_digest", "b:maintenance", "b:change_notices"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PUT", "/me/notifications", "b:setup_digest", "b:maintenance", "b:change_notices", "b:task_emails"), args, options, cancellationToken);
 
     /// <summary>
     /// Setup problems per client
@@ -1020,6 +1020,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("GET", "/clients/{client}/summary", "p:client", "q:tiles", "q:lazy", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
+    /// See a client's AI Services and this month's AI usage
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/ai-services
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetClientAiServicesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/ai-services", "p:client", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
     /// See a client's use of its agency's allowances this month
     /// </summary>
     /// <remarks>
@@ -1165,19 +1180,19 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("GET", "/clients/{client}/data-sources/{data_source}/usage", "p:client", "p:data_source", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
-    /// Start a Google, Facebook, Microsoft, Salesforce, RingCentral, Mailchimp, Amazon, Walmart, QuickBooks, Formstack, Faire, TikTok, X, Vimeo, LinkedIn, Pinterest, Snapchat or Reddit sign-in, or a Shopify, HubSpot, Gorgias or Klaviyo install, for a data source
+    /// Start a Google, Facebook, Microsoft, Salesforce, RingCentral, Mailchimp, Amazon, Walmart, QuickBooks, Formstack, Typeform, Faire, TikTok, X, Vimeo, LinkedIn, Pinterest, Snapchat or Reddit sign-in, or a Shopify, HubSpot, Gorgias or Klaviyo install, for a data source
     /// </summary>
     /// <remarks>
     /// <para>
     /// POST /clients/{client}/data-sources/{data_source}/sign-in
     /// </para>
     /// <para>
-    /// Arguments: client, data_source, type, label, description, uses, write, write_uses, conversions, drafts, shop, domain, region, login, my_domain, tracking.
+    /// Arguments: client, data_source, type, label, description, uses, write, write_uses, conversions, drafts, audiences, shop, domain, region, login, my_domain, tracking.
     /// </para>
     /// </remarks>
     public Task<Response> StartDataSourceSignInAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/clients/{client}/data-sources/{data_source}/sign-in", "p:client", "p:data_source", "b:type", "b:label", "b:description", "b:uses", "b:write", "b:write_uses", "b:conversions", "b:drafts", "b:shop", "b:domain", "b:region", "b:login", "b:my_domain", "b:tracking", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/clients/{client}/data-sources/{data_source}/sign-in", "p:client", "p:data_source", "b:type", "b:label", "b:description", "b:uses", "b:write", "b:write_uses", "b:conversions", "b:drafts", "b:audiences", "b:shop", "b:domain", "b:region", "b:login", "b:my_domain", "b:tracking", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Whether a data source's Metric Sensei app is installed and up to date
@@ -1923,6 +1938,196 @@ public sealed class AdminClient : BaseClient
     public IAsyncEnumerable<JsonNode?> IterFileImportRunsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         PaginateAsync(p => ListFileImportRunsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// An Offline media source's imported spot logs
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/data-sources/{data_source}/offline-media
+    /// </para>
+    /// <para>
+    /// Arguments: client, data_source, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListOfflineMediaImportsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/data-sources/{data_source}/offline-media", "p:client", "p:data_source", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListOfflineMediaImportsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterOfflineMediaImportsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListOfflineMediaImportsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// A Podscribe source's health, import and campaigns
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/data-sources/{data_source}/podscribe
+    /// </para>
+    /// <para>
+    /// Arguments: client, data_source, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> PodscribeStatusAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/data-sources/{data_source}/podscribe", "p:client", "p:data_source", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Read a spot log file and show what would be imported
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/data-sources/{data_source}/offline-media/preview
+    /// </para>
+    /// <para>
+    /// Arguments: client, data_source, file_name, file, preset, mapping, options.
+    /// </para>
+    /// </remarks>
+    public Task<Response> PreviewOfflineMediaFileAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/data-sources/{data_source}/offline-media/preview", "p:client", "p:data_source", "b:file_name", "b:file", "b:preset", "b:mapping", "b:options"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Import a spot log file
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/data-sources/{data_source}/offline-media/imports
+    /// </para>
+    /// <para>
+    /// Arguments: client, data_source, file_name, file, preset, mapping, options.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ImportOfflineMediaFileAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/data-sources/{data_source}/offline-media/imports", "p:client", "p:data_source", "b:file_name", "b:file", "b:preset", "b:mapping", "b:options", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Delete an imported spot log
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/data-sources/{data_source}/offline-media/imports/{import}
+    /// </para>
+    /// <para>
+    /// Arguments: client, data_source, import.
+    /// </para>
+    /// </remarks>
+    public Task<Response> DeleteOfflineMediaImportAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/data-sources/{data_source}/offline-media/imports/{import}", "p:client", "p:data_source", "p:import"), args, options, cancellationToken);
+
+    /// <summary>
+    /// The client's direct mail drops
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/mail-drops
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListMailDropsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/mail-drops", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListMailDropsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterMailDropsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListMailDropsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Start a direct mail drop
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/mail-drops
+    /// </para>
+    /// <para>
+    /// Arguments: client, body.
+    /// </para>
+    /// </remarks>
+    public Task<Response> StartMailDropAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/mail-drops", "p:client", "whole", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// One direct mail drop
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/mail-drops/{drop}
+    /// </para>
+    /// <para>
+    /// Arguments: client, drop, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetMailDropAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/mail-drops/{drop}", "p:client", "p:drop", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Delete a direct mail drop
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/mail-drops/{drop}
+    /// </para>
+    /// <para>
+    /// Arguments: client, drop.
+    /// </para>
+    /// </remarks>
+    public Task<Response> DeleteMailDropAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/mail-drops/{drop}", "p:client", "p:drop"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Send one part of a mail drop's list
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/mail-drops/{drop}/rows
+    /// </para>
+    /// <para>
+    /// Arguments: client, drop, body.
+    /// </para>
+    /// </remarks>
+    public Task<Response> UploadMailRowsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/mail-drops/{drop}/rows", "p:client", "p:drop", "whole", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Finish uploading a mail drop
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/mail-drops/{drop}/finish
+    /// </para>
+    /// <para>
+    /// Arguments: client, drop, body.
+    /// </para>
+    /// </remarks>
+    public Task<Response> FinishMailDropAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/mail-drops/{drop}/finish", "p:client", "p:drop", "whole", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Confirm a Lob campaign was mailed only to past customers
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/mail-drops/{drop}/confirm
+    /// </para>
+    /// <para>
+    /// Arguments: client, drop, body.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ConfirmMailDropAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/mail-drops/{drop}/confirm", "p:client", "p:drop", "whole", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Where a NetSuite data source's setup stands, with its certificates
@@ -3180,6 +3385,51 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("PUT", "/agencies/{agency}/plan", "p:agency", "b:plan"), args, options, cancellationToken);
 
     /// <summary>
+    /// Set the agency's AI requests a minute per client
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /agencies/{agency}/runaway-limit
+    /// </para>
+    /// <para>
+    /// Arguments: agency, per_minute.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SetAgencyRunawayLimitAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/agencies/{agency}/runaway-limit", "p:agency", "b:per_minute"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Choose whether new clients start with AI Services on
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /agencies/{agency}/ai-new-clients
+    /// </para>
+    /// <para>
+    /// Arguments: agency, on.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SetAgencyAiNewClientsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/agencies/{agency}/ai-new-clients", "p:agency", "b:on"), args, options, cancellationToken);
+
+    /// <summary>
+    /// See this month's AI Services usage across the agency's clients
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /agencies/{agency}/ai-usage
+    /// </para>
+    /// <para>
+    /// Arguments: agency, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetAgencyAiUsageAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/ai-usage", "p:agency", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
     /// Upgrade a single-customer account to an agency account
     /// </summary>
     /// <remarks>
@@ -3328,6 +3578,36 @@ public sealed class AdminClient : BaseClient
     public Task<Response> SetClientLabelsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("PATCH", "/clients/{client}/labels", "p:client", "b:labels", "b:assignees"), args, options, cancellationToken);
+
+    /// <summary>
+    /// The client's industry and whether it is in the industry benchmarks
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/benchmarks
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetClientBenchmarksAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/benchmarks", "p:client", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Set the client's industry, or leave it out of the industry benchmarks
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/benchmarks
+    /// </para>
+    /// <para>
+    /// Arguments: client, industry, included.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SetClientBenchmarksAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/benchmarks", "p:client", "b:industry", "b:included"), args, options, cancellationToken);
 
     /// <summary>
     /// Ask the client's agency to turn a paid service on
@@ -3665,6 +3945,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("DELETE", "/clients/{client}/tracked-sites/{website}", "p:client", "p:website"), args, options, cancellationToken);
 
     /// <summary>
+    /// How well each browser and version is measured on a website
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/browsers
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetBrowserHealthAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/browsers", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
     /// A website's setup checklist, which ticks itself
     /// </summary>
     /// <remarks>
@@ -3678,6 +3973,21 @@ public sealed class AdminClient : BaseClient
     public Task<Response> GetTrackedSiteSetupAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/setup", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// How accurately the website recognises returning visitors by their device signals
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/match-accuracy
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetMatchAccuracyAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/match-accuracy", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// The last test-mode visits on a website (Live Inspector)
@@ -3698,6 +4008,21 @@ public sealed class AdminClient : BaseClient
     public IAsyncEnumerable<JsonNode?> IterTrackedSiteTestEventsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         PaginateAsync(p => ListTrackedSiteTestEventsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// How much of a website's visitors, ad clicks and orders tracking can still see
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/strength
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetTrackingStrengthAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/strength", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// What a website's home page shows about its set-up
@@ -3743,6 +4068,41 @@ public sealed class AdminClient : BaseClient
     public Task<Response> GetAdLiftOptionsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/ad-lift/options", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Whether the website's touch paths join a buyer's other devices, and why not
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/cross-device
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetCrossDeviceStatusAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/cross-device", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Every website of the client with its cross-device paths setting and status
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/cross-device
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListCrossDeviceStatusAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/cross-device", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListCrossDeviceStatusAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterCrossDeviceStatusAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListCrossDeviceStatusAsync(p, options, cancellationToken), "websites", args, cancellationToken);
 
     /// <summary>
     /// A website's custom tracking domain and its status
@@ -3833,6 +4193,36 @@ public sealed class AdminClient : BaseClient
     public Task<Response> UpdateAttributionSettingsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("PUT", "/clients/{client}/attribution/settings", "p:client", "b:id_scope", "b:retention_months", "b:link_sources", "b:google_call_matching"), args, options, cancellationToken);
+
+    /// <summary>
+    /// The client's TV and radio markets
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/offline-media/markets
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetOfflineMediaMarketsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/offline-media/markets", "p:client", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Replace the client's TV and radio markets
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/offline-media/markets
+    /// </para>
+    /// <para>
+    /// Arguments: client, markets.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SetOfflineMediaMarketsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/offline-media/markets", "p:client", "b:markets"), args, options, cancellationToken);
 
     /// <summary>
     /// See an Amazon Ads data source's Marketing Stream
@@ -4232,12 +4622,57 @@ public sealed class AdminClient : BaseClient
     /// PUT /clients/{client}/attribution/tag-rules
     /// </para>
     /// <para>
-    /// Arguments: client, lowercase, standard, default_channels, values, channels.
+    /// Arguments: client, lowercase, standard, default_channels, channel_windows, codes, landing_channels, code_mode, values, channels.
     /// </para>
     /// </remarks>
     public Task<Response> UpdateTagRulesAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PUT", "/clients/{client}/attribution/tag-rules", "p:client", "b:lowercase", "b:standard", "b:default_channels", "b:values", "b:channels"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PUT", "/clients/{client}/attribution/tag-rules", "p:client", "b:lowercase", "b:standard", "b:default_channels", "b:channel_windows", "b:codes", "b:landing_channels", "b:code_mode", "b:values", "b:channels"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Test which code rule a discount code meets
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/attribution/tag-rules/test-code
+    /// </para>
+    /// <para>
+    /// Arguments: client, code, rules.
+    /// </para>
+    /// </remarks>
+    public Task<Response> TestTagCodeAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/attribution/tag-rules/test-code", "p:client", "b:code", "b:rules", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Entered marketing costs
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/attribution/entered-costs
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetEnteredCostsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/attribution/entered-costs", "p:client", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Replace the entered marketing costs
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/attribution/entered-costs
+    /// </para>
+    /// <para>
+    /// Arguments: client, add, costs.
+    /// </para>
+    /// </remarks>
+    public Task<Response> UpdateEnteredCostsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/attribution/entered-costs", "p:client", "b:add", "b:costs"), args, options, cancellationToken);
 
     /// <summary>
     /// Bring back an older version of the tag rules
@@ -4367,12 +4802,12 @@ public sealed class AdminClient : BaseClient
     /// POST /clients/{client}/attribution/links/build
     /// </para>
     /// <para>
-    /// Arguments: client, url, source, medium, campaign, term, content, save, name.
+    /// Arguments: client, url, source, medium, campaign, term, content, save, name, vanity_path.
     /// </para>
     /// </remarks>
     public Task<Response> BuildUtmLinkAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/clients/{client}/attribution/links/build", "p:client", "b:url", "b:source", "b:medium", "b:campaign", "b:term", "b:content", "b:save", "b:name", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/clients/{client}/attribution/links/build", "p:client", "b:url", "b:source", "b:medium", "b:campaign", "b:term", "b:content", "b:save", "b:name", "b:vanity_path", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Saved campaign links
@@ -4410,6 +4845,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("DELETE", "/clients/{client}/attribution/links/{link}", "p:client", "p:link"), args, options, cancellationToken);
 
     /// <summary>
+    /// A Shopify store's signed-in customer matching and cart token
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/shopify-match
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetSiteShopifyMatchAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/shopify-match", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
     /// Whether a website has first-party mode on (never the key)
     /// </summary>
     /// <remarks>
@@ -4432,12 +4882,12 @@ public sealed class AdminClient : BaseClient
     /// PUT /clients/{client}/tracked-sites/{website}/proxy
     /// </para>
     /// <para>
-    /// Arguments: client, website, path.
+    /// Arguments: client, website, path, relay.
     /// </para>
     /// </remarks>
     public Task<Response> EnableSiteProxyAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PUT", "/clients/{client}/tracked-sites/{website}/proxy", "p:client", "p:website", "b:path"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PUT", "/clients/{client}/tracked-sites/{website}/proxy", "p:client", "p:website", "b:path", "b:relay"), args, options, cancellationToken);
 
     /// <summary>
     /// Turn off first-party mode
@@ -5025,7 +5475,7 @@ public sealed class AdminClient : BaseClient
         PaginateAsync(p => ListDashboardAlertsAsync(p, options, cancellationToken), null, args, cancellationToken);
 
     /// <summary>
-    /// Create a dashboard alert
+    /// Create a dashboard alert (number, chart or ad budget pacing tile)
     /// </summary>
     /// <remarks>
     /// <para>
@@ -5565,6 +6015,146 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("POST", "/clients/{client}/reports/{report}/approval", "p:client", "p:report", "b:choice", "extra", "key"), args, options, cancellationToken);
 
     /// <summary>
+    /// List a report's comments
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/reports/{report}/comments
+    /// </para>
+    /// <para>
+    /// Arguments: client, report, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListReportCommentsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/reports/{report}/comments", "p:client", "p:report", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListReportCommentsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterReportCommentsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListReportCommentsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Comment on a report
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/reports/{report}/comments
+    /// </para>
+    /// <para>
+    /// Arguments: client, report, text, section, reply_to, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> AddReportCommentAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/reports/{report}/comments", "p:client", "p:report", "b:text", "b:section", "b:reply_to", "extra", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Edit or resolve a report comment
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/reports/{report}/comments/{comment}
+    /// </para>
+    /// <para>
+    /// Arguments: client, report, comment, text, resolved, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ChangeReportCommentAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/reports/{report}/comments/{comment}", "p:client", "p:report", "p:comment", "b:text", "b:resolved", "extra"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Delete a report comment
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/reports/{report}/comments/{comment}
+    /// </para>
+    /// <para>
+    /// Arguments: client, report, comment.
+    /// </para>
+    /// </remarks>
+    public Task<Response> DeleteReportCommentAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/reports/{report}/comments/{comment}", "p:client", "p:report", "p:comment"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Get a report's sign-off request
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/reports/{report}/signoff
+    /// </para>
+    /// <para>
+    /// Arguments: client, report, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetReportSignoffAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/reports/{report}/signoff", "p:client", "p:report", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Ask for sign-off on a report
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/reports/{report}/signoff
+    /// </para>
+    /// <para>
+    /// Arguments: client, report, reviewers, due, rule, message, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> AskReportSignoffAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/reports/{report}/signoff", "p:client", "p:report", "b:reviewers", "b:due", "b:rule", "b:message", "extra", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Cancel a report's sign-off request
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/reports/{report}/signoff
+    /// </para>
+    /// <para>
+    /// Arguments: client, report.
+    /// </para>
+    /// </remarks>
+    public Task<Response> CancelReportSignoffAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/reports/{report}/signoff", "p:client", "p:report"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Sign off a report or ask for changes
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/reports/{report}/signoff/answer
+    /// </para>
+    /// <para>
+    /// Arguments: client, report, id, choice, comment, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> AnswerReportSignoffAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/reports/{report}/signoff/answer", "p:client", "p:report", "b:id", "b:choice", "b:comment", "extra", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Download the file waiting for sign-off
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/reports/{report}/signoff/file
+    /// </para>
+    /// <para>
+    /// Arguments: client, report.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetReportSignoffFileAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/reports/{report}/signoff/file", "p:client", "p:report"), args, options, cancellationToken);
+
+    /// <summary>
     /// Draft a report section's commentary with AI
     /// </summary>
     /// <remarks>
@@ -5742,12 +6332,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/drill
     /// </para>
     /// <para>
-    /// Arguments: client, website, dim, value, within, by, parts, model, window, raw, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
+    /// Arguments: client, website, dim, value, within, by, parts, model, window, channel_windows, lifetime, raw, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsDrillAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/drill", "p:client", "p:website", "q:dim", "q:value", "q:within", "q:by", "q:parts", "q:model", "q:window", "q:raw", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/drill", "p:client", "p:website", "q:dim", "q:value", "q:within", "q:by", "q:parts", "q:model", "q:window", "q:channel_windows", "q:lifetime", "q:raw", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Explain why a number changed
@@ -5922,12 +6512,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/heatmap
     /// </para>
     /// <para>
-    /// Arguments: client, website, range, start, end, page, kind, device, channel, experiment, variant, fields.
+    /// Arguments: client, website, range, start, end, page, kind, device, channel, experiment, variant, outcome, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsHeatmapAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/heatmap", "p:client", "p:website", "q:range", "q:start", "q:end", "q:page", "q:kind", "q:device", "q:channel", "q:experiment", "q:variant", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/heatmap", "p:client", "p:website", "q:range", "q:start", "q:end", "q:page", "q:kind", "q:device", "q:channel", "q:experiment", "q:variant", "q:outcome", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Get a page's attention map
@@ -5967,12 +6557,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/scroll
     /// </para>
     /// <para>
-    /// Arguments: client, website, range, start, end, page, device, channel, experiment, variant, fields.
+    /// Arguments: client, website, range, start, end, page, device, channel, experiment, variant, outcome, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsScrollAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/scroll", "p:client", "p:website", "q:range", "q:start", "q:end", "q:page", "q:device", "q:channel", "q:experiment", "q:variant", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/scroll", "p:client", "p:website", "q:range", "q:start", "q:end", "q:page", "q:device", "q:channel", "q:experiment", "q:variant", "q:outcome", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// See what clicking each element on a page is worth
@@ -5982,12 +6572,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/zones
     /// </para>
     /// <para>
-    /// Arguments: client, website, range, start, end, page, device, channel, experiment, variant, fields.
+    /// Arguments: client, website, range, start, end, page, device, channel, experiment, variant, outcome, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsZonesAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/zones", "p:client", "p:website", "q:range", "q:start", "q:end", "q:page", "q:device", "q:channel", "q:experiment", "q:variant", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/zones", "p:client", "p:website", "q:range", "q:start", "q:end", "q:page", "q:device", "q:channel", "q:experiment", "q:variant", "q:outcome", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Make a link that shows a heatmap over the live page
@@ -5997,12 +6587,12 @@ public sealed class AdminClient : BaseClient
     /// POST /clients/{client}/tracked-sites/{website}/analytics/heatmap-link
     /// </para>
     /// <para>
-    /// Arguments: client, website, page, range, start, end, device, channel, experiment, variant, compare, extraBody.
+    /// Arguments: client, website, page, range, start, end, device, channel, experiment, variant, outcome, compare, extraBody.
     /// </para>
     /// </remarks>
     public Task<Response> CreateAnalyticsHeatmapLinkAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/analytics/heatmap-link", "p:client", "p:website", "b:page", "b:range", "b:start", "b:end", "b:device", "b:channel", "b:experiment", "b:variant", "b:compare", "extra", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/analytics/heatmap-link", "p:client", "p:website", "b:page", "b:range", "b:start", "b:end", "b:device", "b:channel", "b:experiment", "b:variant", "b:outcome", "b:compare", "extra", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Ask about a segment of a website's visitors
@@ -6200,6 +6790,86 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/analytics/replays/summary", "p:client", "p:website", "b:recordings", "b:question", "b:refresh", "key"), args, options, cancellationToken);
 
     /// <summary>
+    /// List the problems session recordings show again and again
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/analytics/replays/friction
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetAnalyticsReplayFrictionAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/replays/friction", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Explain one recording problem with AI
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/tracked-sites/{website}/analytics/replays/friction/explain
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, cluster, refresh.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ExplainAnalyticsReplayFrictionAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/analytics/replays/friction/explain", "p:client", "p:website", "b:cluster", "b:refresh", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List a website's replay playlists
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/analytics/replays/playlists
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListAnalyticsReplayPlaylistsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/replays/playlists", "p:client", "p:website", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListAnalyticsReplayPlaylistsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterAnalyticsReplayPlaylistsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListAnalyticsReplayPlaylistsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Save recording filters as a playlist
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/tracked-sites/{website}/analytics/replays/playlists
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, name, filters.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SaveAnalyticsReplayPlaylistAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/analytics/replays/playlists", "p:client", "p:website", "b:name", "b:filters", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Rename or delete a replay playlist
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/tracked-sites/{website}/analytics/replays/playlists/{playlist}
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, playlist, action, name.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ChangeAnalyticsReplayPlaylistAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/analytics/replays/playlists/{playlist}", "p:client", "p:website", "p:playlist", "b:action", "b:name", "key"), args, options, cancellationToken);
+
+    /// <summary>
     /// List a website's A/B tests and feature flags
     /// </summary>
     /// <remarks>
@@ -6360,6 +7030,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/product-costs/coverage", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
+    /// Whether a website's paid click quality is being counted
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/click-quality
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetClickQualityStatusAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/click-quality", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
     /// Create or change a smart event (tracked at once)
     /// </summary>
     /// <remarks>
@@ -6433,6 +7118,86 @@ public sealed class AdminClient : BaseClient
     public Task<Response> RunAnalyticsMediaMixAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/analytics/media-mix/run", "p:client", "p:website", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List a website's lift tests
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/analytics/lift-tests
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListAnalyticsLiftTestsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/lift-tests", "p:client", "p:website", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListAnalyticsLiftTestsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterAnalyticsLiftTestsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListAnalyticsLiftTestsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Save a lift test from a design
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/tracked-sites/{website}/analytics/lift-tests
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, design_id, index, name, start, days, carryover, network, spend_held, notes, use_in_media_mix, accept_low_confidence.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SaveAnalyticsLiftTestAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/analytics/lift-tests", "p:client", "p:website", "b:design_id", "b:index", "b:name", "b:start", "b:days", "b:carryover", "b:network", "b:spend_held", "b:notes", "b:use_in_media_mix", "b:accept_low_confidence", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Design a lift test
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/tracked-sites/{website}/analytics/lift-tests/design
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, channel, expected_lift, pins, excluded.
+    /// </para>
+    /// </remarks>
+    public Task<Response> DesignAnalyticsLiftTestAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/analytics/lift-tests/design", "p:client", "p:website", "b:channel", "b:expected_lift", "b:pins", "b:excluded", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Change a lift test
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/tracked-sites/{website}/analytics/lift-tests/{test}
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, test, name, start, days, carryover, network, spend_held, notes, use_in_media_mix, accept_low_confidence.
+    /// </para>
+    /// </remarks>
+    public Task<Response> UpdateAnalyticsLiftTestAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/tracked-sites/{website}/analytics/lift-tests/{test}", "p:client", "p:website", "p:test", "b:name", "b:start", "b:days", "b:carryover", "b:network", "b:spend_held", "b:notes", "b:use_in_media_mix", "b:accept_low_confidence"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Delete a lift test
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/tracked-sites/{website}/analytics/lift-tests/{test}
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, test.
+    /// </para>
+    /// </remarks>
+    public Task<Response> DeleteAnalyticsLiftTestAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/tracked-sites/{website}/analytics/lift-tests/{test}", "p:client", "p:website", "p:test"), args, options, cancellationToken);
 
     /// <summary>
     /// List a website's smart events and suggestions
@@ -6847,12 +7612,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}
     /// </para>
     /// <para>
-    /// Arguments: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, data, by, device, test, platform, sort, raw, limit, q, event, model, window, accounting, conversion, models, fields.
+    /// Arguments: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, data, by, device, test, platform, sort, raw, limit, q, event, model, window, channel_windows, lifetime, accounting, conversion, models, network, export, calibrate, claimed, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsReportAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}", "p:client", "p:website", "p:report_name", "q:filter", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:by", "q:device", "q:test", "q:platform", "q:sort", "q:raw", "q:limit", "q:q", "q:event", "q:model", "q:window", "q:accounting", "q:conversion", "q:models", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}", "p:client", "p:website", "p:report_name", "q:filter", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:by", "q:device", "q:test", "q:platform", "q:sort", "q:raw", "q:limit", "q:q", "q:event", "q:model", "q:window", "q:channel_windows", "q:lifetime", "q:accounting", "q:conversion", "q:models", "q:network", "q:export", "q:calibrate", "q:claimed", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Get Website Optimizer's totals across an agency's clients
@@ -6948,6 +7713,181 @@ public sealed class AdminClient : BaseClient
     public Task<Response> RefreshAgencyDashboardsAllClientsRowAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("POST", "/agencies/{agency}/dashboards/all-clients/{client}/refresh", "p:agency", "p:client", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List an agency's tasks
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /agencies/{agency}/dashboards/tasks
+    /// </para>
+    /// <para>
+    /// Arguments: agency, status, assignee, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListAgencyTasksAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/dashboards/tasks", "p:agency", "q:status", "q:assignee", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListAgencyTasksAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterAgencyTasksAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListAgencyTasksAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Add an agency task with no client
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /agencies/{agency}/dashboards/tasks
+    /// </para>
+    /// <para>
+    /// Arguments: agency, title, notes, assignee, due, status, repeat, link, version.
+    /// </para>
+    /// </remarks>
+    public Task<Response> CreateAgencyTaskAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/agencies/{agency}/dashboards/tasks", "p:agency", "b:title", "b:notes", "b:assignee", "b:due", "b:status", "b:repeat", "b:link", "b:version", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Get one agency task
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /agencies/{agency}/dashboards/tasks/{task}
+    /// </para>
+    /// <para>
+    /// Arguments: agency, task, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetAgencyTaskAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/dashboards/tasks/{task}", "p:agency", "p:task", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Change an agency task
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /agencies/{agency}/dashboards/tasks/{task}
+    /// </para>
+    /// <para>
+    /// Arguments: agency, task, title, notes, assignee, due, status, repeat, link, no_client, version.
+    /// </para>
+    /// </remarks>
+    public Task<Response> UpdateAgencyTaskAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/agencies/{agency}/dashboards/tasks/{task}", "p:agency", "p:task", "b:title", "b:notes", "b:assignee", "b:due", "b:status", "b:repeat", "b:link", "b:no_client", "b:version"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Delete an agency task
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /agencies/{agency}/dashboards/tasks/{task}
+    /// </para>
+    /// <para>
+    /// Arguments: agency, task.
+    /// </para>
+    /// </remarks>
+    public Task<Response> DeleteAgencyTaskAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/agencies/{agency}/dashboards/tasks/{task}", "p:agency", "p:task"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List one client's agency tasks
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /agencies/{agency}/dashboards/clients/{client}/tasks
+    /// </para>
+    /// <para>
+    /// Arguments: agency, client, status, assignee, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListAgencyClientTasksAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/dashboards/clients/{client}/tasks", "p:agency", "p:client", "q:status", "q:assignee", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListAgencyClientTasksAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterAgencyClientTasksAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListAgencyClientTasksAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Add an agency task about one client
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /agencies/{agency}/dashboards/clients/{client}/tasks
+    /// </para>
+    /// <para>
+    /// Arguments: agency, client, title, notes, assignee, due, status, repeat, link, version.
+    /// </para>
+    /// </remarks>
+    public Task<Response> CreateAgencyClientTaskAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/agencies/{agency}/dashboards/clients/{client}/tasks", "p:agency", "p:client", "b:title", "b:notes", "b:assignee", "b:due", "b:status", "b:repeat", "b:link", "b:version", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Change an agency task and move it to this client
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /agencies/{agency}/dashboards/clients/{client}/tasks/{task}
+    /// </para>
+    /// <para>
+    /// Arguments: agency, client, task, title, notes, assignee, due, status, repeat, link, version.
+    /// </para>
+    /// </remarks>
+    public Task<Response> MoveAgencyTaskToClientAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/agencies/{agency}/dashboards/clients/{client}/tasks/{task}", "p:agency", "p:client", "p:task", "b:title", "b:notes", "b:assignee", "b:due", "b:status", "b:repeat", "b:link", "b:version"), args, options, cancellationToken);
+
+    /// <summary>
+    /// See the agency's client portal address and email sender
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /agencies/{agency}/client-portal
+    /// </para>
+    /// <para>
+    /// Arguments: agency, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetAgencyClientPortalAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/client-portal", "p:agency", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Set the agency's client portal address or email sender
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /agencies/{agency}/client-portal
+    /// </para>
+    /// <para>
+    /// Arguments: agency, host, sender.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SetAgencyClientPortalAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/agencies/{agency}/client-portal", "p:agency", "b:host", "b:sender"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Stop using the agency's own address and email sender
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /agencies/{agency}/client-portal
+    /// </para>
+    /// <para>
+    /// Arguments: agency.
+    /// </para>
+    /// </remarks>
+    public Task<Response> RemoveAgencyClientPortalAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/agencies/{agency}/client-portal", "p:agency"), args, options, cancellationToken);
 
     /// <summary>
     /// See what you may do in a client's Website Optimizer
@@ -7797,12 +8737,12 @@ public sealed class AdminClient : BaseClient
     /// POST /clients/{client}/overviews
     /// </para>
     /// <para>
-    /// Arguments: client, name, goal, schedule, kind, prompt, run_now, extraBody.
+    /// Arguments: client, name, goal, schedule, kind, prompt, preset, only_findings, budget, run_now, extraBody.
     /// </para>
     /// </remarks>
     public Task<Response> CreateBusinessOverviewAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/clients/{client}/overviews", "p:client", "b:name", "b:goal", "b:schedule", "b:kind", "b:prompt", "b:run_now", "extra", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/clients/{client}/overviews", "p:client", "b:name", "b:goal", "b:schedule", "b:kind", "b:prompt", "b:preset", "b:only_findings", "b:budget", "b:run_now", "extra", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Get the choices for a new Business overview
@@ -7842,12 +8782,12 @@ public sealed class AdminClient : BaseClient
     /// PATCH /clients/{client}/overviews/{overview}
     /// </para>
     /// <para>
-    /// Arguments: client, overview, name, goal, schedule, prompt, version, extraBody.
+    /// Arguments: client, overview, name, goal, schedule, prompt, preset, only_findings, budget, version, extraBody.
     /// </para>
     /// </remarks>
     public Task<Response> UpdateBusinessOverviewAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PATCH", "/clients/{client}/overviews/{overview}", "p:client", "p:overview", "b:name", "b:goal", "b:schedule", "b:prompt", "b:version", "extra"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PATCH", "/clients/{client}/overviews/{overview}", "p:client", "p:overview", "b:name", "b:goal", "b:schedule", "b:prompt", "b:preset", "b:only_findings", "b:budget", "b:version", "extra"), args, options, cancellationToken);
 
     /// <summary>
     /// Delete a Business overview
@@ -7998,6 +8938,21 @@ public sealed class AdminClient : BaseClient
     public Task<Response> TakeOverBusinessOverviewAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("POST", "/clients/{client}/overviews/{overview}/take-over", "p:client", "p:overview", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Mark a scheduled AI audit's finding as done or ignored
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/overviews/{overview}/findings
+    /// </para>
+    /// <para>
+    /// Arguments: client, overview, key, action, report_id, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> MarkBusinessOverviewFindingAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/overviews/{overview}/findings", "p:client", "p:overview", "b:key", "b:action", "b:report_id", "extra", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Get the AI Services overview
@@ -9725,6 +10680,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("GET", "/clients/{client}/conversions/catalog", "p:client", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
+    /// Get a client's profit sending status
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/conversions/profit
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetConversionsProfitAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/conversions/profit", "p:client", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
     /// List a client's conversion rules
     /// </summary>
     /// <remarks>
@@ -10002,12 +10972,12 @@ public sealed class AdminClient : BaseClient
     /// PATCH /clients/{client}/conversions/settings
     /// </para>
     /// <para>
-    /// Arguments: client, paused, require_consent, test_event_code, lead_notices, extraBody.
+    /// Arguments: client, paused, require_consent, test_event_code, share_margins, lead_notices, extraBody.
     /// </para>
     /// </remarks>
     public Task<Response> UpdateConversionsSettingsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PATCH", "/clients/{client}/conversions/settings", "p:client", "b:paused", "b:require_consent", "b:test_event_code", "b:lead_notices", "extra"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PATCH", "/clients/{client}/conversions/settings", "p:client", "b:paused", "b:require_consent", "b:test_event_code", "b:share_margins", "b:lead_notices", "extra"), args, options, cancellationToken);
 
     /// <summary>
     /// Get which GA4 streams have an API secret
@@ -10343,6 +11313,146 @@ public sealed class AdminClient : BaseClient
     public Task<Response> ReadLeadProgressionEventsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("GET", "/clients/{client}/conversions/progression/events", "p:client", "q:limit", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List a client's audiences
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/conversions/audiences
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListConversionAudiencesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/conversions/audiences", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListConversionAudiencesAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterConversionAudiencesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListConversionAudiencesAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Create an audience (a draft)
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/conversions/audiences
+    /// </para>
+    /// <para>
+    /// Arguments: client, audience, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> CreateConversionAudienceAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/conversions/audiences", "p:client", "b:audience", "extra", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Get an audience
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/conversions/audiences/{conversion_audience}
+    /// </para>
+    /// <para>
+    /// Arguments: client, conversion_audience, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetConversionAudienceAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/conversions/audiences/{conversion_audience}", "p:client", "p:conversion_audience", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Change an audience
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/conversions/audiences/{conversion_audience}
+    /// </para>
+    /// <para>
+    /// Arguments: client, conversion_audience, audience, version, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> UpdateConversionAudienceAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/conversions/audiences/{conversion_audience}", "p:client", "p:conversion_audience", "b:audience", "b:version", "extra"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Delete an audience
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/conversions/audiences/{conversion_audience}
+    /// </para>
+    /// <para>
+    /// Arguments: client, conversion_audience.
+    /// </para>
+    /// </remarks>
+    public Task<Response> DeleteConversionAudienceAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/conversions/audiences/{conversion_audience}", "p:client", "p:conversion_audience"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Preview an audience
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/conversions/audiences/{conversion_audience}/preview
+    /// </para>
+    /// <para>
+    /// Arguments: client, conversion_audience.
+    /// </para>
+    /// </remarks>
+    public Task<Response> PreviewConversionAudienceAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/conversions/audiences/{conversion_audience}/preview", "p:client", "p:conversion_audience", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Turn an audience on or pause it
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/conversions/audiences/{conversion_audience}/status
+    /// </para>
+    /// <para>
+    /// Arguments: client, conversion_audience, status, version, confirm, list_use, microsoft_terms, platform_terms, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SetConversionAudienceStatusAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/conversions/audiences/{conversion_audience}/status", "p:client", "p:conversion_audience", "b:status", "b:version", "b:confirm", "b:list_use", "b:microsoft_terms", "b:platform_terms", "extra", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Sync an audience now
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/conversions/audiences/{conversion_audience}/sync
+    /// </para>
+    /// <para>
+    /// Arguments: client, conversion_audience.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SyncConversionAudienceAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/conversions/audiences/{conversion_audience}/sync", "p:client", "p:conversion_audience", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Confirm a large removal
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/conversions/audiences/{conversion_audience}/confirm-removals
+    /// </para>
+    /// <para>
+    /// Arguments: client, conversion_audience.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ConfirmConversionAudienceRemovalsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/conversions/audiences/{conversion_audience}/confirm-removals", "p:client", "p:conversion_audience", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Get an agency's branding
@@ -15803,6 +16913,51 @@ public sealed class AdminClient : BaseClient
     public Task<Response> NmsExtscanWatchSettingsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("GET", "/clients/{client}/nms/extscan-watch-settings", "p:client", "q:args", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Network Monitoring: extscan rule list
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/nms/extscan-rule-list
+    /// </para>
+    /// <para>
+    /// Arguments: client, args, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> NmsExtscanRuleListAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/nms/extscan-rule-list", "p:client", "q:args", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Network Monitoring: extscan rule save
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/nms/extscan-rule-save
+    /// </para>
+    /// <para>
+    /// Arguments: client, body.
+    /// </para>
+    /// </remarks>
+    public Task<Response> NmsExtscanRuleSaveAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/nms/extscan-rule-save", "p:client", "whole", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Network Monitoring: extscan rule delete
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/nms/extscan-rule-delete
+    /// </para>
+    /// <para>
+    /// Arguments: client, body.
+    /// </para>
+    /// </remarks>
+    public Task<Response> NmsExtscanRuleDeleteAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/nms/extscan-rule-delete", "p:client", "whole", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Network Monitoring: save status page
