@@ -1300,6 +1300,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("GET", "/clients/{client}/data-sources/{data_source}/shopify-tracking/custom-pixel", "p:client", "p:data_source", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
+    /// Whether a Shopify store sends its tracking through the store's own address
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/data-sources/{data_source}/shopify-tracking/proxy-status
+    /// </para>
+    /// <para>
+    /// Arguments: client, data_source, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetShopifyProxyStatusAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/data-sources/{data_source}/shopify-tracking/proxy-status", "p:client", "p:data_source", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
     /// Whether Blazeo is sending leads to a Blazeo data source
     /// </summary>
     /// <remarks>
@@ -4085,6 +4100,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/cross-device", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
+    /// Whether the website's purchases get their lifetime first marketing touch, and how far back it reaches
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/lifetime-touch
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetLifetimeTouchStatusAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/lifetime-touch", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
     /// Every website of the client with its cross-device paths setting and status
     /// </summary>
     /// <remarks>
@@ -4882,12 +4912,27 @@ public sealed class AdminClient : BaseClient
     /// PUT /clients/{client}/tracked-sites/{website}/proxy
     /// </para>
     /// <para>
-    /// Arguments: client, website, path, relay.
+    /// Arguments: client, website, path, relay, tag_file, loader.
     /// </para>
     /// </remarks>
     public Task<Response> EnableSiteProxyAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PUT", "/clients/{client}/tracked-sites/{website}/proxy", "p:client", "p:website", "b:path", "b:relay"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PUT", "/clients/{client}/tracked-sites/{website}/proxy", "p:client", "p:website", "b:path", "b:relay", "b:tag_file", "b:loader"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Choose how the page loads the tag from the website's own domain
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PATCH /clients/{client}/tracked-sites/{website}/proxy
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, loader.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SetSiteProxyLoaderAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PATCH", "/clients/{client}/tracked-sites/{website}/proxy", "p:client", "p:website", "b:loader"), args, options, cancellationToken);
 
     /// <summary>
     /// Turn off first-party mode
@@ -5148,6 +5193,36 @@ public sealed class AdminClient : BaseClient
     public Task<Response> FixDashboardTileAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("POST", "/clients/{client}/dashboards/ai/fix-tile", "p:client", "b:tile", "b:date_range", "b:refresh", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Change a dashboard with AI
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/dashboards/ai/refine
+    /// </para>
+    /// <para>
+    /// Arguments: client, spec, request, history.
+    /// </para>
+    /// </remarks>
+    public Task<Response> RefineDashboardAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/dashboards/ai/refine", "p:client", "b:spec", "b:request", "b:history", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Get a dashboard change from AI
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/dashboard-changes/{refine}
+    /// </para>
+    /// <para>
+    /// Arguments: client, refine, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetDashboardChangeAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/dashboard-changes/{refine}", "p:client", "p:refine", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Export a dashboard
@@ -7043,6 +7118,21 @@ public sealed class AdminClient : BaseClient
     public Task<Response> GetClickQualityStatusAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/click-quality", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Which embedded forms and booking widgets the tracking tag counted on a website
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/widgets
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetTagWidgetsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/widgets", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Create or change a smart event (tracked at once)
@@ -10693,6 +10783,21 @@ public sealed class AdminClient : BaseClient
     public Task<Response> GetConversionsProfitAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("GET", "/clients/{client}/conversions/profit", "p:client", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Rebuild a store's cost book
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/conversions/profit/rebuild
+    /// </para>
+    /// <para>
+    /// Arguments: client, store.
+    /// </para>
+    /// </remarks>
+    public Task<Response> RebuildConversionsCostBookAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/conversions/profit/rebuild", "p:client", "b:store", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// List a client's conversion rules
