@@ -1315,6 +1315,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("GET", "/clients/{client}/data-sources/{data_source}/shopify-tracking/proxy-status", "p:client", "p:data_source", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
+    /// Whether a Shopify store's checkout is recorded for session replay and heatmaps
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/data-sources/{data_source}/shopify-tracking/checkout-status
+    /// </para>
+    /// <para>
+    /// Arguments: client, data_source, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetShopifyCheckoutStatusAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/data-sources/{data_source}/shopify-tracking/checkout-status", "p:client", "p:data_source", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
     /// Whether Blazeo is sending leads to a Blazeo data source
     /// </summary>
     /// <remarks>
@@ -6742,12 +6757,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/replays
     /// </para>
     /// <para>
-    /// Arguments: client, website, range, start, end, page, signal, error, element, device, browser, country, channel, entry_page, goal, new_visitor, min_seconds, max_seconds, sort, fields, limit, cursor.
+    /// Arguments: client, website, range, start, end, page, signal, error, element, device, browser, country, channel, entry_page, goal, new_visitor, source, min_seconds, max_seconds, sort, fields, limit, cursor.
     /// </para>
     /// </remarks>
     public Task<Response> ListAnalyticsReplaysAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/replays", "p:client", "p:website", "q:range", "q:start", "q:end", "q:page", "q:signal", "q:error", "q:element", "q:device", "q:browser", "q:country", "q:channel", "q:entry_page", "q:goal", "q:new_visitor", "q:min_seconds", "q:max_seconds", "q:sort", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/replays", "p:client", "p:website", "q:range", "q:start", "q:end", "q:page", "q:signal", "q:error", "q:element", "q:device", "q:browser", "q:country", "q:channel", "q:entry_page", "q:goal", "q:new_visitor", "q:source", "q:min_seconds", "q:max_seconds", "q:sort", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
 
     /// <summary>Every item of ListAnalyticsReplaysAsync, fetching page after page as the loop asks for them.</summary>
     public IAsyncEnumerable<JsonNode?> IterAnalyticsReplaysAsync(object? args = null, RequestOptions? options = null,
@@ -7133,6 +7148,51 @@ public sealed class AdminClient : BaseClient
     public Task<Response> GetTagWidgetsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/widgets", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Which tag data a website stopped sending
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/tag-signals
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetTagSignalsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/tag-signals", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Check a website's tag data now
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/tracked-sites/{website}/tag-signals/recheck
+    /// </para>
+    /// <para>
+    /// Arguments: client, website.
+    /// </para>
+    /// </remarks>
+    public Task<Response> RecheckTagSignalsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/tag-signals/recheck", "p:client", "p:website", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Mute or unmute a tag data warning
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/tracked-sites/{website}/tag-signals/mute
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, signal, days, clear.
+    /// </para>
+    /// </remarks>
+    public Task<Response> MuteTagWarningAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/tag-signals/mute", "p:client", "p:website", "b:signal", "b:days", "b:clear", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Create or change a smart event (tracked at once)
