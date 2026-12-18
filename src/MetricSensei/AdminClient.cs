@@ -197,12 +197,12 @@ public sealed class AdminClient : BaseClient
     /// PUT /me/notifications
     /// </para>
     /// <para>
-    /// Arguments: setup_digest, maintenance, change_notices, task_emails.
+    /// Arguments: setup_digest, maintenance, change_notices, task_emails, seo_digest.
     /// </para>
     /// </remarks>
     public Task<Response> SetMyNotificationsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PUT", "/me/notifications", "b:setup_digest", "b:maintenance", "b:change_notices", "b:task_emails"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PUT", "/me/notifications", "b:setup_digest", "b:maintenance", "b:change_notices", "b:task_emails", "b:seo_digest"), args, options, cancellationToken);
 
     /// <summary>
     /// Setup problems per client
