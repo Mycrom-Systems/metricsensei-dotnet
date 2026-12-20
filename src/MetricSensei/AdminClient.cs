@@ -7150,6 +7150,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/widgets", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
+    /// Which kinds of extra form fill the tracking tag did on a website
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/fill
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetFillStatusAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/fill", "p:client", "p:website", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
     /// Which tag data a website stopped sending
     /// </summary>
     /// <remarks>
