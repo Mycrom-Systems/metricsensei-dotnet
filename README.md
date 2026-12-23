@@ -13,7 +13,10 @@ beyond .NET itself. .NET 10 or newer; every client is safe to share between thre
 
 ## Install
 
-    dotnet add package MetricSensei --version 2026.1205.17
+The package is not on NuGet yet, so clone this repository beside your project and reference it:
+
+    git clone --branch v2026.1205.18 https://github.com/Mycrom-Systems/metricsensei-dotnet ../metricsensei-dotnet
+    dotnet add reference ../metricsensei-dotnet/src/MetricSensei/MetricSensei.csproj
 
 ## Five-minute quickstart
 

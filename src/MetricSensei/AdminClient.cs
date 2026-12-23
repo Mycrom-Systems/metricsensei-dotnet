@@ -3907,12 +3907,12 @@ public sealed class AdminClient : BaseClient
     /// POST /clients/{client}/tracked-sites
     /// </para>
     /// <para>
-    /// Arguments: client, name, status, domain, subdomains, separate_www, app_id, services, settings, links, kind.
+    /// Arguments: client, name, status, domain, subdomains, separate_www, app_id, services, settings, send_again, links, kind.
     /// </para>
     /// </remarks>
     public Task<Response> CreateTrackedSiteAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites", "p:client", "b:name", "b:status", "b:domain", "b:subdomains", "b:separate_www", "b:app_id", "b:services", "b:settings", "b:links", "b:kind", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites", "p:client", "b:name", "b:status", "b:domain", "b:subdomains", "b:separate_www", "b:app_id", "b:services", "b:settings", "b:send_again", "b:links", "b:kind", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Websites &amp; Apps at a glance
@@ -3952,12 +3952,12 @@ public sealed class AdminClient : BaseClient
     /// PATCH /clients/{client}/tracked-sites/{website}
     /// </para>
     /// <para>
-    /// Arguments: client, website, name, status, domain, subdomains, separate_www, app_id, services, settings, links.
+    /// Arguments: client, website, name, status, domain, subdomains, separate_www, app_id, services, settings, send_again, links.
     /// </para>
     /// </remarks>
     public Task<Response> UpdateTrackedSiteAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PATCH", "/clients/{client}/tracked-sites/{website}", "p:client", "p:website", "b:name", "b:status", "b:domain", "b:subdomains", "b:separate_www", "b:app_id", "b:services", "b:settings", "b:links"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PATCH", "/clients/{client}/tracked-sites/{website}", "p:client", "p:website", "b:name", "b:status", "b:domain", "b:subdomains", "b:separate_www", "b:app_id", "b:services", "b:settings", "b:send_again", "b:links"), args, options, cancellationToken);
 
     /// <summary>
     /// Stop tracking a website or app (held 7 days, restorable)
@@ -5157,12 +5157,12 @@ public sealed class AdminClient : BaseClient
     /// PUT /clients/{client}/dashboards/{dashboard}/email
     /// </para>
     /// <para>
-    /// Arguments: client, dashboard, enabled, people, hour, extraBody.
+    /// Arguments: client, dashboard, enabled, people, hour, send_again, extraBody.
     /// </para>
     /// </remarks>
     public Task<Response> SetDashboardEmailAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PUT", "/clients/{client}/dashboards/{dashboard}/email", "p:client", "p:dashboard", "b:enabled", "b:people", "b:hour", "extra"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PUT", "/clients/{client}/dashboards/{dashboard}/email", "p:client", "p:dashboard", "b:enabled", "b:people", "b:hour", "b:send_again", "extra"), args, options, cancellationToken);
 
     /// <summary>
     /// Send a dashboard's email to yourself now
@@ -5487,12 +5487,12 @@ public sealed class AdminClient : BaseClient
     /// PUT /clients/{client}/reports/{report}/destinations
     /// </para>
     /// <para>
-    /// Arguments: client, report, destinations, extraBody.
+    /// Arguments: client, report, destinations, send_again, extraBody.
     /// </para>
     /// </remarks>
     public Task<Response> SetReportDestinationsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PUT", "/clients/{client}/reports/{report}/destinations", "p:client", "p:report", "b:destinations", "extra"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PUT", "/clients/{client}/reports/{report}/destinations", "p:client", "p:report", "b:destinations", "b:send_again", "extra"), args, options, cancellationToken);
 
     /// <summary>
     /// Run a report now
@@ -6392,12 +6392,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/overview
     /// </para>
     /// <para>
-    /// Arguments: client, website, range, start, end, data, interval, compare, compare_start, compare_end, match_weekday, fields.
+    /// Arguments: client, website, range, start, end, data, interval, compare, compare_start, compare_end, match_weekday, bots, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsOverviewAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/overview", "p:client", "p:website", "q:range", "q:start", "q:end", "q:data", "q:interval", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/overview", "p:client", "p:website", "q:range", "q:start", "q:end", "q:data", "q:interval", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Break a website's traffic down by one dimension
@@ -6407,12 +6407,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}
     /// </para>
     /// <para>
-    /// Arguments: client, website, dimension, range, start, end, compare, compare_start, compare_end, match_weekday, data, raw, limit, q, filter, fields.
+    /// Arguments: client, website, dimension, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, raw, limit, q, filter, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsBreakdownAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}", "p:client", "p:website", "p:dimension", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:raw", "q:limit", "q:q", "q:filter", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/breakdown/{dimension}", "p:client", "p:website", "p:dimension", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:data", "q:raw", "q:limit", "q:q", "q:filter", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Drill into one report value
@@ -6422,12 +6422,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/drill
     /// </para>
     /// <para>
-    /// Arguments: client, website, dim, value, within, by, parts, model, window, channel_windows, lifetime, raw, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
+    /// Arguments: client, website, dim, value, within, by, parts, model, window, channel_windows, lifetime, raw, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsDrillAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/drill", "p:client", "p:website", "q:dim", "q:value", "q:within", "q:by", "q:parts", "q:model", "q:window", "q:channel_windows", "q:lifetime", "q:raw", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/drill", "p:client", "p:website", "q:dim", "q:value", "q:within", "q:by", "q:parts", "q:model", "q:window", "q:channel_windows", "q:lifetime", "q:raw", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:data", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Explain why a number changed
@@ -6467,12 +6467,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/events
     /// </para>
     /// <para>
-    /// Arguments: client, website, hidden, range, start, end, compare, compare_start, compare_end, match_weekday, fields.
+    /// Arguments: client, website, hidden, range, start, end, compare, compare_start, compare_end, match_weekday, bots, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsEventsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/events", "p:client", "p:website", "q:hidden", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/events", "p:client", "p:website", "q:hidden", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Get a website's goal conversions
@@ -6482,12 +6482,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/goals
     /// </para>
     /// <para>
-    /// Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, data, fields.
+    /// Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsGoalsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/goals", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/goals", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:data", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// See a website's visitors right now
@@ -6512,12 +6512,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/revenue
     /// </para>
     /// <para>
-    /// Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, by, fields.
+    /// Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, by, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsRevenueAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/revenue", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:by", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/revenue", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:by", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Get a website's Core Web Vitals
@@ -7717,12 +7717,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/ga4
     /// </para>
     /// <para>
-    /// Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, fields.
+    /// Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsGa4Async(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/ga4", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/ga4", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Get GA4's audience breakdowns for a website
@@ -7777,12 +7777,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}
     /// </para>
     /// <para>
-    /// Arguments: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, data, by, device, test, platform, sort, raw, limit, q, event, model, window, channel_windows, lifetime, accounting, conversion, models, network, export, calibrate, claimed, fields.
+    /// Arguments: client, website, report_name, filter, range, start, end, compare, compare_start, compare_end, match_weekday, bots, data, by, device, test, platform, sort, raw, limit, q, event, model, window, channel_windows, lifetime, accounting, conversion, models, network, export, calibrate, claimed, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetAnalyticsReportAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}", "p:client", "p:website", "p:report_name", "q:filter", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:data", "q:by", "q:device", "q:test", "q:platform", "q:sort", "q:raw", "q:limit", "q:q", "q:event", "q:model", "q:window", "q:channel_windows", "q:lifetime", "q:accounting", "q:conversion", "q:models", "q:network", "q:export", "q:calibrate", "q:claimed", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/reports/{report_name}", "p:client", "p:website", "p:report_name", "q:filter", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:data", "q:by", "q:device", "q:test", "q:platform", "q:sort", "q:raw", "q:limit", "q:q", "q:event", "q:model", "q:window", "q:channel_windows", "q:lifetime", "q:accounting", "q:conversion", "q:models", "q:network", "q:export", "q:calibrate", "q:claimed", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Get Website Optimizer's totals across an agency's clients
@@ -9052,12 +9052,12 @@ public sealed class AdminClient : BaseClient
     /// PUT /clients/{client}/overviews/{overview}/email
     /// </para>
     /// <para>
-    /// Arguments: client, overview, on, recipients, extraBody.
+    /// Arguments: client, overview, on, recipients, send_again, extraBody.
     /// </para>
     /// </remarks>
     public Task<Response> SetBusinessOverviewEmailAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PUT", "/clients/{client}/overviews/{overview}/email", "p:client", "p:overview", "b:on", "b:recipients", "extra"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PUT", "/clients/{client}/overviews/{overview}/email", "p:client", "p:overview", "b:on", "b:recipients", "b:send_again", "extra"), args, options, cancellationToken);
 
     /// <summary>
     /// Post a Business overview to Slack or Teams
@@ -9287,12 +9287,12 @@ public sealed class AdminClient : BaseClient
     /// PATCH /clients/{client}/calls/numbers/{tracking_number}
     /// </para>
     /// <para>
-    /// Arguments: client, tracking_number, label, source, medium, campaign, forward_to, ring_seconds, whisper, spam_challenge, website, show_when, record, text_forward, text_sms, text_emails, call_value, extraBody.
+    /// Arguments: client, tracking_number, label, source, medium, campaign, forward_to, ring_seconds, whisper, spam_challenge, website, show_when, record, text_forward, text_sms, text_emails, send_again, call_value, extraBody.
     /// </para>
     /// </remarks>
     public Task<Response> UpdateTrackingNumberAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PATCH", "/clients/{client}/calls/numbers/{tracking_number}", "p:client", "p:tracking_number", "b:label", "b:source", "b:medium", "b:campaign", "b:forward_to", "b:ring_seconds", "b:whisper", "b:spam_challenge", "b:website", "b:show_when", "b:record", "b:text_forward", "b:text_sms", "b:text_emails", "b:call_value", "extra"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PATCH", "/clients/{client}/calls/numbers/{tracking_number}", "p:client", "p:tracking_number", "b:label", "b:source", "b:medium", "b:campaign", "b:forward_to", "b:ring_seconds", "b:whisper", "b:spam_challenge", "b:website", "b:show_when", "b:record", "b:text_forward", "b:text_sms", "b:text_emails", "b:send_again", "b:call_value", "extra"), args, options, cancellationToken);
 
     /// <summary>
     /// Release a tracking number
@@ -9652,12 +9652,12 @@ public sealed class AdminClient : BaseClient
     /// PATCH /clients/{client}/calls/settings
     /// </para>
     /// <para>
-    /// Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, blocked_numbers, text_forward, text_sms, text_emails, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
+    /// Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
     /// </para>
     /// </remarks>
     public Task<Response> UpdateCallSettingsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PATCH", "/clients/{client}/calls/settings", "p:client", "b:forward_to", "b:timezone", "b:hours", "b:closed_action", "b:closed_message", "b:missed_message", "b:whisper", "b:spam_block", "b:spam_challenge", "b:spam_challenge_message", "b:missed_action", "b:record_calls", "b:recording_notice", "b:recording_notice_off", "b:recording_notice_acknowledged", "b:transcribe", "b:outside_transcripts", "b:ai_notes", "b:keywords", "b:keep_recordings_days", "b:blocked_numbers", "b:text_forward", "b:text_sms", "b:text_emails", "b:call_value_rule", "b:call_value_cents", "b:call_value_min_seconds", "b:call_value_currency", "extra"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PATCH", "/clients/{client}/calls/settings", "p:client", "b:forward_to", "b:timezone", "b:hours", "b:closed_action", "b:closed_message", "b:missed_message", "b:whisper", "b:spam_block", "b:spam_challenge", "b:spam_challenge_message", "b:missed_action", "b:record_calls", "b:recording_notice", "b:recording_notice_off", "b:recording_notice_acknowledged", "b:transcribe", "b:outside_transcripts", "b:ai_notes", "b:keywords", "b:keep_recordings_days", "b:blocked_numbers", "b:text_forward", "b:text_sms", "b:text_emails", "b:send_again", "b:call_value_rule", "b:call_value_cents", "b:call_value_min_seconds", "b:call_value_currency", "extra"), args, options, cancellationToken);
 
     /// <summary>
     /// List changes to call tracking
@@ -15542,12 +15542,12 @@ public sealed class AdminClient : BaseClient
     /// POST /clients/{client}/nms/save-rule
     /// </para>
     /// <para>
-    /// Arguments: client, rule_id, name, enabled, match, delay_minutes, steps, notify_clear.
+    /// Arguments: client, rule_id, name, enabled, match, delay_minutes, send_again, steps, notify_clear.
     /// </para>
     /// </remarks>
     public Task<Response> NmsSaveRuleAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/clients/{client}/nms/save-rule", "p:client", "b:rule_id", "b:name", "b:enabled", "b:match", "b:delay_minutes", "b:steps", "b:notify_clear", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/clients/{client}/nms/save-rule", "p:client", "b:rule_id", "b:name", "b:enabled", "b:match", "b:delay_minutes", "b:send_again", "b:steps", "b:notify_clear", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Network Monitoring: delete rule
