@@ -147,7 +147,7 @@ public sealed class GatewayClient : BaseClient
     /// </summary>
     /// <remarks>
     /// <para>
-    /// Arguments: dataset, start_date, end_date, dimensions, metrics, filters, order_by, limit, cursor, data_source, convert_to.
+    /// Arguments: dataset, start_date, end_date, dimensions, metrics, filters, order_by, limit, cursor, data_source, include_duplicates, convert_to, stored_customer_ids.
     /// </para>
     /// </remarks>
     public Task<Response> DataQueryAsync(object? args = null, RequestOptions? options = null,
