@@ -15,7 +15,7 @@ beyond .NET itself. .NET 10 or newer; every client is safe to share between thre
 
 The package is not on NuGet yet, so clone this repository beside your project and reference it:
 
-    git clone --branch v2026.1217.0 https://github.com/Mycrom-Systems/metricsensei-dotnet ../metricsensei-dotnet
+    git clone --branch v2026.1217.1 https://github.com/Mycrom-Systems/metricsensei-dotnet ../metricsensei-dotnet
     dotnet add reference ../metricsensei-dotnet/src/MetricSensei/MetricSensei.csproj
 
 ## Five-minute quickstart

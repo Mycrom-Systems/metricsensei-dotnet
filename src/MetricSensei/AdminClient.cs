@@ -312,12 +312,12 @@ public sealed class AdminClient : BaseClient
     /// GET /server-tools/{tool}
     /// </para>
     /// <para>
-    /// Arguments: tool, client, name, names, type, ip, q, selector, url, host, port, service, id, fields.
+    /// Arguments: tool, client, name, names, type, ip, q, selector, url, host, port, service, id, device, fields.
     /// </para>
     /// </remarks>
     public Task<Response> RunServerToolAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/server-tools/{tool}", "p:tool", "q:client", "q:name", "q:names", "q:type", "q:ip", "q:q", "q:selector", "q:url", "q:host", "q:port", "q:service", "q:id", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/server-tools/{tool}", "p:tool", "q:client", "q:name", "q:names", "q:type", "q:ip", "q:q", "q:selector", "q:url", "q:host", "q:port", "q:service", "q:id", "q:device", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Get your profile
@@ -708,6 +708,36 @@ public sealed class AdminClient : BaseClient
     public IAsyncEnumerable<JsonNode?> IterAgencyScheduledDeletionsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         PaginateAsync(p => ListAgencyScheduledDeletionsAsync(p, options, cancellationToken), "scheduled_deletions", args, cancellationToken);
+
+    /// <summary>
+    /// See whether an agency's account is closed
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /agencies/{agency}/closure
+    /// </para>
+    /// <para>
+    /// Arguments: agency, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetAgencyClosureAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/closure", "p:agency", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Open a closed account for an export
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /agencies/{agency}/closure/open
+    /// </para>
+    /// <para>
+    /// Arguments: agency.
+    /// </para>
+    /// </remarks>
+    public Task<Response> OpenClosedAccountAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/agencies/{agency}/closure/open", "p:agency", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// List the scheduled deletions you can restore
@@ -1837,12 +1867,12 @@ public sealed class AdminClient : BaseClient
     /// POST /clients/{client}/data-sharing
     /// </para>
     /// <para>
-    /// Arguments: client, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, tiktok_permission.
+    /// Arguments: client, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, margin_figures, tiktok_permission.
     /// </para>
     /// </remarks>
     public Task<Response> DataSharingSaveAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/clients/{client}/data-sharing", "p:client", "b:name", "b:kind", "b:bucket", "b:prefix", "b:region", "b:role_arn", "b:datasets", "b:data_sources", "b:history_months", "b:hour", "b:timezone", "b:paused", "b:personal_hashes", "b:personal_plain", "b:tiktok_permission", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/clients/{client}/data-sharing", "p:client", "b:name", "b:kind", "b:bucket", "b:prefix", "b:region", "b:role_arn", "b:datasets", "b:data_sources", "b:history_months", "b:hour", "b:timezone", "b:paused", "b:personal_hashes", "b:personal_plain", "b:margin_figures", "b:tiktok_permission", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// One data sharing destination
@@ -1867,12 +1897,12 @@ public sealed class AdminClient : BaseClient
     /// PUT /clients/{client}/data-sharing/{destination}
     /// </para>
     /// <para>
-    /// Arguments: client, destination, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, tiktok_permission.
+    /// Arguments: client, destination, name, kind, bucket, prefix, region, role_arn, datasets, data_sources, history_months, hour, timezone, paused, personal_hashes, personal_plain, margin_figures, tiktok_permission.
     /// </para>
     /// </remarks>
     public Task<Response> DataSharingUpdateAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PUT", "/clients/{client}/data-sharing/{destination}", "p:client", "p:destination", "b:name", "b:kind", "b:bucket", "b:prefix", "b:region", "b:role_arn", "b:datasets", "b:data_sources", "b:history_months", "b:hour", "b:timezone", "b:paused", "b:personal_hashes", "b:personal_plain", "b:tiktok_permission"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PUT", "/clients/{client}/data-sharing/{destination}", "p:client", "p:destination", "b:name", "b:kind", "b:bucket", "b:prefix", "b:region", "b:role_arn", "b:datasets", "b:data_sources", "b:history_months", "b:hour", "b:timezone", "b:paused", "b:personal_hashes", "b:personal_plain", "b:margin_figures", "b:tiktok_permission"), args, options, cancellationToken);
 
     /// <summary>
     /// Delete a data sharing destination
@@ -9347,12 +9377,12 @@ public sealed class AdminClient : BaseClient
     /// PUT /agencies/{agency}/client-portal
     /// </para>
     /// <para>
-    /// Arguments: agency, host, sender.
+    /// Arguments: agency, host, sender, sign_in.
     /// </para>
     /// </remarks>
     public Task<Response> SetAgencyClientPortalAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PUT", "/agencies/{agency}/client-portal", "p:agency", "b:host", "b:sender"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PUT", "/agencies/{agency}/client-portal", "p:agency", "b:host", "b:sender", "b:sign_in"), args, options, cancellationToken);
 
     /// <summary>
     /// Stop using the agency's own address and email sender
@@ -9368,6 +9398,71 @@ public sealed class AdminClient : BaseClient
     public Task<Response> RemoveAgencyClientPortalAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("DELETE", "/agencies/{agency}/client-portal", "p:agency"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List who is signed in on the agency's client portal
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /agencies/{agency}/client-portal/sign-ins
+    /// </para>
+    /// <para>
+    /// Arguments: agency, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListClientPortalSignInsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/client-portal/sign-ins", "p:agency", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListClientPortalSignInsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterClientPortalSignInsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListClientPortalSignInsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Sign everyone out of the agency's client portal
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /agencies/{agency}/client-portal/sign-ins
+    /// </para>
+    /// <para>
+    /// Arguments: agency.
+    /// </para>
+    /// </remarks>
+    public Task<Response> EndClientPortalSignInsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/agencies/{agency}/client-portal/sign-ins", "p:agency"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Sign one person out of the agency's client portal
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /agencies/{agency}/client-portal/sign-ins/{sign_in}
+    /// </para>
+    /// <para>
+    /// Arguments: agency, sign_in.
+    /// </para>
+    /// </remarks>
+    public Task<Response> EndClientPortalSignInAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/agencies/{agency}/client-portal/sign-ins/{sign_in}", "p:agency", "p:sign_in"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Email someone in a client the client portal's address
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /agencies/{agency}/client-portal/clients/{client}/people/{username}/link
+    /// </para>
+    /// <para>
+    /// Arguments: agency, client, username.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SendClientPortalLinkAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/agencies/{agency}/client-portal/clients/{client}/people/{username}/link", "p:agency", "p:client", "p:username", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// See what you may do in a client's Website Optimizer
@@ -10982,12 +11077,12 @@ public sealed class AdminClient : BaseClient
     /// PATCH /clients/{client}/calls/settings
     /// </para>
     /// <para>
-    /// Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, sales_window_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
+    /// Arguments: client, forward_to, timezone, hours, closed_action, closed_message, missed_message, whisper, spam_block, spam_challenge, spam_challenge_message, missed_action, record_calls, recording_notice, recording_notice_off, recording_notice_acknowledged, transcribe, outside_transcripts, ai_notes, keywords, keep_recordings_days, swap_text_links, sales_window_days, blocked_numbers, text_forward, text_sms, text_emails, send_again, call_value_rule, call_value_cents, call_value_min_seconds, call_value_currency, extraBody.
     /// </para>
     /// </remarks>
     public Task<Response> UpdateCallSettingsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PATCH", "/clients/{client}/calls/settings", "p:client", "b:forward_to", "b:timezone", "b:hours", "b:closed_action", "b:closed_message", "b:missed_message", "b:whisper", "b:spam_block", "b:spam_challenge", "b:spam_challenge_message", "b:missed_action", "b:record_calls", "b:recording_notice", "b:recording_notice_off", "b:recording_notice_acknowledged", "b:transcribe", "b:outside_transcripts", "b:ai_notes", "b:keywords", "b:keep_recordings_days", "b:sales_window_days", "b:blocked_numbers", "b:text_forward", "b:text_sms", "b:text_emails", "b:send_again", "b:call_value_rule", "b:call_value_cents", "b:call_value_min_seconds", "b:call_value_currency", "extra"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PATCH", "/clients/{client}/calls/settings", "p:client", "b:forward_to", "b:timezone", "b:hours", "b:closed_action", "b:closed_message", "b:missed_message", "b:whisper", "b:spam_block", "b:spam_challenge", "b:spam_challenge_message", "b:missed_action", "b:record_calls", "b:recording_notice", "b:recording_notice_off", "b:recording_notice_acknowledged", "b:transcribe", "b:outside_transcripts", "b:ai_notes", "b:keywords", "b:keep_recordings_days", "b:swap_text_links", "b:sales_window_days", "b:blocked_numbers", "b:text_forward", "b:text_sms", "b:text_emails", "b:send_again", "b:call_value_rule", "b:call_value_cents", "b:call_value_min_seconds", "b:call_value_currency", "extra"), args, options, cancellationToken);
 
     /// <summary>
     /// List changes to call tracking
@@ -12612,12 +12707,12 @@ public sealed class AdminClient : BaseClient
     /// PATCH /clients/{client}/conversions/settings
     /// </para>
     /// <para>
-    /// Arguments: client, paused, require_consent, test_event_code, openai_sending, share_margins, lead_notices, extraBody.
+    /// Arguments: client, paused, require_consent, test_event_code, openai_sending, share_margins, crm_brake_count, crm_brake_share, crm_held, lead_notices, extraBody.
     /// </para>
     /// </remarks>
     public Task<Response> UpdateConversionsSettingsAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("PATCH", "/clients/{client}/conversions/settings", "p:client", "b:paused", "b:require_consent", "b:test_event_code", "b:openai_sending", "b:share_margins", "b:lead_notices", "extra"), args, options, cancellationToken);
+        CallAsync(Operation.Of("PATCH", "/clients/{client}/conversions/settings", "p:client", "b:paused", "b:require_consent", "b:test_event_code", "b:openai_sending", "b:share_margins", "b:crm_brake_count", "b:crm_brake_share", "b:crm_held", "b:lead_notices", "extra"), args, options, cancellationToken);
 
     /// <summary>
     /// Get which GA4 streams have an API secret
