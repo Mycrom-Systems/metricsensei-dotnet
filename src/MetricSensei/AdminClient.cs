@@ -957,12 +957,27 @@ public sealed class AdminClient : BaseClient
     /// POST /me/support-requests
     /// </para>
     /// <para>
-    /// Arguments: subject, message, type, page, support_pin, screenshots.
+    /// Arguments: subject, message, type, area, impact, detail, source, uploads, diagnostics, page, support_pin, screenshots, include_chat.
     /// </para>
     /// </remarks>
     public Task<Response> CreateMySupportRequestAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/me/support-requests", "b:subject", "b:message", "b:type", "b:page", "b:support_pin", "b:screenshots", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/me/support-requests", "b:subject", "b:message", "b:type", "b:area", "b:impact", "b:detail", "b:source", "b:uploads", "b:diagnostics", "b:page", "b:support_pin", "b:screenshots", "b:include_chat", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Start uploading a file for a support request
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /me/support-requests/uploads
+    /// </para>
+    /// <para>
+    /// Arguments: name, size, type.
+    /// </para>
+    /// </remarks>
+    public Task<Response> CreateSupportUploadAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/me/support-requests/uploads", "b:name", "b:size", "b:type", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Count your requests with an answer you haven't read
@@ -1007,12 +1022,12 @@ public sealed class AdminClient : BaseClient
     /// POST /clients/{client}/support-requests
     /// </para>
     /// <para>
-    /// Arguments: client, subject, message, type, page, support_pin, screenshots.
+    /// Arguments: client, subject, message, type, area, impact, detail, source, uploads, diagnostics, page, support_pin, screenshots, include_chat.
     /// </para>
     /// </remarks>
     public Task<Response> CreateClientSupportRequestAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/clients/{client}/support-requests", "p:client", "b:subject", "b:message", "b:type", "b:page", "b:support_pin", "b:screenshots", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/clients/{client}/support-requests", "p:client", "b:subject", "b:message", "b:type", "b:area", "b:impact", "b:detail", "b:source", "b:uploads", "b:diagnostics", "b:page", "b:support_pin", "b:screenshots", "b:include_chat", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// List the support requests about an agency and its clients
@@ -1042,12 +1057,12 @@ public sealed class AdminClient : BaseClient
     /// POST /agencies/{agency}/support-requests
     /// </para>
     /// <para>
-    /// Arguments: agency, subject, message, type, page, support_pin, screenshots.
+    /// Arguments: agency, subject, message, type, area, impact, detail, source, uploads, diagnostics, page, support_pin, screenshots, include_chat.
     /// </para>
     /// </remarks>
     public Task<Response> CreateAgencySupportRequestAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/agencies/{agency}/support-requests", "p:agency", "b:subject", "b:message", "b:type", "b:page", "b:support_pin", "b:screenshots", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/agencies/{agency}/support-requests", "p:agency", "b:subject", "b:message", "b:type", "b:area", "b:impact", "b:detail", "b:source", "b:uploads", "b:diagnostics", "b:page", "b:support_pin", "b:screenshots", "b:include_chat", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// Read a support request and its conversation
@@ -1298,6 +1313,46 @@ public sealed class AdminClient : BaseClient
     public IAsyncEnumerable<JsonNode?> IterClientServerKeysAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         PaginateAsync(p => ListClientServerKeysAsync(p, options, cancellationToken), "keys", args, cancellationToken);
+
+    /// <summary>
+    /// List a client's team keys for AI apps
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/team-keys
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListClientTeamKeysAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/team-keys", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListClientTeamKeysAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterClientTeamKeysAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListClientTeamKeysAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// List a team key's calls
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/team-keys/{team_key}/calls
+    /// </para>
+    /// <para>
+    /// Arguments: client, team_key, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListClientTeamKeyCallsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/team-keys/{team_key}/calls", "p:client", "p:team_key", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListClientTeamKeyCallsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterClientTeamKeyCallsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListClientTeamKeyCallsAsync(p, options, cancellationToken), "calls", args, cancellationToken);
 
     /// <summary>
     /// Show how API keys may sign in to a client
@@ -1775,6 +1830,91 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("PATCH", "/clients/{client}/sql-settings", "p:client", "b:who", "b:downloads"), args, options, cancellationToken);
 
     /// <summary>
+    /// List the live reports you can read
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/live-reports
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListLiveReportsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/live-reports", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListLiveReportsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterLiveReportsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListLiveReportsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// List your saved live queries
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/live-queries
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListLiveQueriesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/live-queries", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListLiveQueriesAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterLiveQueriesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListLiveQueriesAsync(p, options, cancellationToken), "queries", args, cancellationToken);
+
+    /// <summary>
+    /// Save a live query
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/live-queries
+    /// </para>
+    /// <para>
+    /// Arguments: client, name, state, shared, id.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SaveLiveQueryAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/live-queries", "p:client", "b:name", "b:state", "b:shared", "b:id", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Run a live query and see its first rows
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/live-queries/run
+    /// </para>
+    /// <para>
+    /// Arguments: client, id, state.
+    /// </para>
+    /// </remarks>
+    public Task<Response> RunLiveQueryAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/live-queries/run", "p:client", "b:id", "b:state"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Delete a saved live query
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/live-queries/{query}
+    /// </para>
+    /// <para>
+    /// Arguments: client, query.
+    /// </para>
+    /// </remarks>
+    public Task<Response> DeleteLiveQueryAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/live-queries/{query}", "p:client", "p:query"), args, options, cancellationToken);
+
+    /// <summary>
     /// The client's Custom data, for reading
     /// </summary>
     /// <remarks>
@@ -1802,12 +1942,12 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/data-health
     /// </para>
     /// <para>
-    /// Arguments: client, source, builds, fields.
+    /// Arguments: client, source, builds, short, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetDataHealthAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/data-health", "p:client", "q:source", "q:builds", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/data-health", "p:client", "q:source", "q:builds", "q:short", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// What deleting a Salesforce data source's stored data does
@@ -3740,6 +3880,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("DELETE", "/clients/{client}/users/{username}", "p:client", "p:username", "q:items", "q:to", "q:recipients"), args, options, cancellationToken);
 
     /// <summary>
+    /// Send a client user their invitation again
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/users/{username}/resend
+    /// </para>
+    /// <para>
+    /// Arguments: client, username.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ResendClientUserInviteAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/users/{username}/resend", "p:client", "p:username", "key"), args, options, cancellationToken);
+
+    /// <summary>
     /// What someone owns in a client, and the email lists their address is on
     /// </summary>
     /// <remarks>
@@ -3858,6 +4013,171 @@ public sealed class AdminClient : BaseClient
     public Task<Response> SignOutConnectedAppAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("DELETE", "/clients/{client}/connected-apps/{session}", "p:client", "p:session"), args, options, cancellationToken);
+
+    /// <summary>
+    /// The Google Sheets and Excel add-ons of a client
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/spreadsheet-add-ons
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetSpreadsheetAddonsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/spreadsheet-add-ons", "p:client", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Turn the Google Sheets and Excel add-ons on or off for a client
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/spreadsheet-add-ons
+    /// </para>
+    /// <para>
+    /// Arguments: client, on.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SetSpreadsheetAddonsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/spreadsheet-add-ons", "p:client", "b:on"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Who is signed in to the spreadsheet add-ons
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/spreadsheet-add-ons/people
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListSpreadsheetAddonPeopleAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/spreadsheet-add-ons/people", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListSpreadsheetAddonPeopleAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterSpreadsheetAddonPeopleAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListSpreadsheetAddonPeopleAsync(p, options, cancellationToken), "people", args, cancellationToken);
+
+    /// <summary>
+    /// Sign everyone out of the spreadsheet add-ons
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/spreadsheet-add-ons/people
+    /// </para>
+    /// <para>
+    /// Arguments: client.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SignOutSpreadsheetAddonsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/spreadsheet-add-ons/people", "p:client"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Sign one person out of a spreadsheet add-on
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/spreadsheet-add-ons/people/{session}
+    /// </para>
+    /// <para>
+    /// Arguments: client, session.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SignOutSpreadsheetAddonPersonAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/spreadsheet-add-ons/people/{session}", "p:client", "p:session"), args, options, cancellationToken);
+
+    /// <summary>
+    /// What the spreadsheet add-ons read in a month
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/spreadsheet-add-ons/usage
+    /// </para>
+    /// <para>
+    /// Arguments: client, period, csv, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetSpreadsheetAddonUsageAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/spreadsheet-add-ons/usage", "p:client", "q:period", "q:csv", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Scheduled spreadsheet refreshes that failed
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/spreadsheet-add-ons/problems
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListSpreadsheetAddonProblemsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/spreadsheet-add-ons/problems", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListSpreadsheetAddonProblemsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterSpreadsheetAddonProblemsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListSpreadsheetAddonProblemsAsync(p, options, cancellationToken), "problems", args, cancellationToken);
+
+    /// <summary>
+    /// Scheduled queries of the spreadsheet add-ons
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/spreadsheet-add-ons/schedules
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListSpreadsheetAddonSchedulesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/spreadsheet-add-ons/schedules", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListSpreadsheetAddonSchedulesAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterSpreadsheetAddonSchedulesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListSpreadsheetAddonSchedulesAsync(p, options, cancellationToken), "schedules", args, cancellationToken);
+
+    /// <summary>
+    /// Pause or resume a scheduled spreadsheet query
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/spreadsheet-add-ons/schedules/{schedule}
+    /// </para>
+    /// <para>
+    /// Arguments: client, schedule, paused.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SetSpreadsheetAddonScheduleAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/spreadsheet-add-ons/schedules/{schedule}", "p:client", "p:schedule", "b:paused"), args, options, cancellationToken);
+
+    /// <summary>
+    /// The spreadsheet add-ons of every client of an agency
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /agencies/{agency}/spreadsheet-add-ons
+    /// </para>
+    /// <para>
+    /// Arguments: agency, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetAgencySpreadsheetAddonsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/spreadsheet-add-ons", "p:agency", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Show a client's sign-in setup
@@ -4085,6 +4405,46 @@ public sealed class AdminClient : BaseClient
         PaginateAsync(p => ListAgencyServerKeysAsync(p, options, cancellationToken), "keys", args, cancellationToken);
 
     /// <summary>
+    /// List an agency's team keys for AI apps
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /agencies/{agency}/team-keys
+    /// </para>
+    /// <para>
+    /// Arguments: agency, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListAgencyTeamKeysAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/team-keys", "p:agency", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListAgencyTeamKeysAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterAgencyTeamKeysAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListAgencyTeamKeysAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// List a team key's calls
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /agencies/{agency}/team-keys/{team_key}/calls
+    /// </para>
+    /// <para>
+    /// Arguments: agency, team_key, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListAgencyTeamKeyCallsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/team-keys/{team_key}/calls", "p:agency", "p:team_key", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListAgencyTeamKeyCallsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterAgencyTeamKeyCallsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListAgencyTeamKeyCallsAsync(p, options, cancellationToken), "calls", args, cancellationToken);
+
+    /// <summary>
     /// Get an agency and its clients
     /// </summary>
     /// <remarks>
@@ -4288,6 +4648,21 @@ public sealed class AdminClient : BaseClient
     public Task<Response> RemoveAgencyUserAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("DELETE", "/agencies/{agency}/users/{username}", "p:agency", "p:username", "q:items", "q:to", "q:recipients"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Send an agency user their invitation again
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /agencies/{agency}/users/{username}/resend
+    /// </para>
+    /// <para>
+    /// Arguments: agency, username.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ResendAgencyUserInviteAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/agencies/{agency}/users/{username}/resend", "p:agency", "p:username", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// What someone owns in an agency's clients, and the email lists their address is on
@@ -4515,6 +4890,41 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("DELETE", "/agencies/{agency}/chat-apps/{chat_app}/{workspace}", "p:agency", "p:chat_app", "p:workspace"), args, options, cancellationToken);
 
     /// <summary>
+    /// List which Metric Sensei services may write to the client's data sources
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/service-writes
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListServiceWritesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/service-writes", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListServiceWritesAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterServiceWritesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListServiceWritesAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Stop a Metric Sensei service from writing to a connection
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/service-writes/{writer}/{service}/{connection}
+    /// </para>
+    /// <para>
+    /// Arguments: client, writer, service, connection.
+    /// </para>
+    /// </remarks>
+    public Task<Response> TurnOffServiceWritesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/service-writes/{writer}/{service}/{connection}", "p:client", "p:writer", "p:service", "p:connection"), args, options, cancellationToken);
+
+    /// <summary>
     /// Whether the client is set as Medical or Legal, and what that limits
     /// </summary>
     /// <remarks>
@@ -4573,6 +4983,26 @@ public sealed class AdminClient : BaseClient
     public Task<Response> SetClientBenchmarksAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("PUT", "/clients/{client}/benchmarks", "p:client", "b:industry", "b:included"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Texts used where a marketplace gives no name, email or phone
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/placeholders
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListClientPlaceholdersAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/placeholders", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListClientPlaceholdersAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterClientPlaceholdersAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListClientPlaceholdersAsync(p, options, cancellationToken), null, args, cancellationToken);
 
     /// <summary>
     /// The client's list of brand searches and the names in use now
@@ -4663,6 +5093,21 @@ public sealed class AdminClient : BaseClient
     public Task<Response> GetAgencyBillingAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("GET", "/agencies/{agency}/billing", "p:agency", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// See an agency's billing address
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /agencies/{agency}/billing-address
+    /// </para>
+    /// <para>
+    /// Arguments: agency, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetBillingAddressAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/agencies/{agency}/billing-address", "p:agency", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Usage and charges so far, by client
@@ -8925,6 +9370,21 @@ public sealed class AdminClient : BaseClient
         CallAsync(Operation.Of("POST", "/clients/{client}/tracked-sites/{website}/analytics/smart-events/assistant", "p:client", "p:website", "b:messages", "key"), args, options, cancellationToken);
 
     /// <summary>
+    /// See what AI companies do with a website
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/tracked-sites/{website}/analytics/ai-activity
+    /// </para>
+    /// <para>
+    /// Arguments: client, website, range, start, end, compare, compare_start, compare_end, match_weekday, bots, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetAnalyticsAiActivityAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/tracked-sites/{website}/analytics/ai-activity", "p:client", "p:website", "q:range", "q:start", "q:end", "q:compare", "q:compare_start", "q:compare_end", "q:match_weekday", "q:bots", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
     /// See crawler and AI agent visits to a website
     /// </summary>
     /// <remarks>
@@ -11917,12 +12377,302 @@ public sealed class AdminClient : BaseClient
     /// GET /clients/{client}/products/stock
     /// </para>
     /// <para>
-    /// Arguments: client, status, source, limit, offset, format, fields.
+    /// Arguments: client, search, status, source, limit, offset, format, order_by, dir, part, fields.
     /// </para>
     /// </remarks>
     public Task<Response> GetStockOutlookAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("GET", "/clients/{client}/products/stock", "p:client", "q:status", "q:source", "q:limit", "q:offset", "q:format", "q:fields"), args, options, cancellationToken);
+        CallAsync(Operation.Of("GET", "/clients/{client}/products/stock", "p:client", "q:search", "q:status", "q:source", "q:limit", "q:offset", "q:format", "q:order_by", "q:dir", "q:part", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List the custom fields of the client's store
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/products/store-fields
+    /// </para>
+    /// <para>
+    /// Arguments: client, connection, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListStoreCustomFieldsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/products/store-fields", "p:client", "q:connection", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListStoreCustomFieldsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterStoreCustomFieldsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListStoreCustomFieldsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Pick the custom fields to edit
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/products/store-fields
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, connection.
+    /// </para>
+    /// </remarks>
+    public Task<Response> PickStoreCustomFieldsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/products/store-fields", "p:client", "b:fields", "b:connection"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Find a product category of the store
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/products/store-categories
+    /// </para>
+    /// <para>
+    /// Arguments: client, search, connection, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SearchStoreCategoriesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/products/store-categories", "p:client", "q:search", "q:connection", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List changes to the client's store
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/products/store-changes
+    /// </para>
+    /// <para>
+    /// Arguments: client, before, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListStoreChangesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/products/store-changes", "p:client", "q:before", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListStoreChangesAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterStoreChangesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListStoreChangesAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Prepare a change to products in the client's store
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/products/store-changes
+    /// </para>
+    /// <para>
+    /// Arguments: client, keys, ops, name, data, sheet, columns, create, new, connection.
+    /// </para>
+    /// </remarks>
+    public Task<Response> PrepareStoreChangeAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/products/store-changes", "p:client", "b:keys", "b:ops", "b:name", "b:data", "b:sheet", "b:columns", "b:create", "b:new", "b:connection", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Get a change to the client's store
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/products/store-changes/{change}
+    /// </para>
+    /// <para>
+    /// Arguments: client, change, state, search, limit, offset, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetStoreChangeAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/products/store-changes/{change}", "p:client", "p:change", "q:state", "q:search", "q:limit", "q:offset", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Read a change's next products from the store
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/products/store-changes/{change}/check
+    /// </para>
+    /// <para>
+    /// Arguments: client, change.
+    /// </para>
+    /// </remarks>
+    public Task<Response> CheckStoreChangeAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/products/store-changes/{change}/check", "p:client", "p:change", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Get the stock locations and selling accounts
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/products/stock/locations
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetStockLocationsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/products/stock/locations", "p:client", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Change stock locations
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/products/stock/locations
+    /// </para>
+    /// <para>
+    /// Arguments: client, places, apply, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SaveStockLocationsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/products/stock/locations", "p:client", "b:places", "b:apply", "extra"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Mark stock locations as one building
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/products/stock/locations/join
+    /// </para>
+    /// <para>
+    /// Arguments: client, places, trusted, name, apply, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> JoinStockLocationsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/products/stock/locations/join", "p:client", "b:places", "b:trusted", "b:name", "b:apply", "extra", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Split a stock location by system
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/products/stock/locations/{location}/split
+    /// </para>
+    /// <para>
+    /// Arguments: client, location.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SplitStockLocationAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/products/stock/locations/{location}/split", "p:client", "p:location", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Remove a stock location
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/products/stock/locations/{location}
+    /// </para>
+    /// <para>
+    /// Arguments: client, location.
+    /// </para>
+    /// </remarks>
+    public Task<Response> RemoveStockLocationAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/products/stock/locations/{location}", "p:client", "p:location"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Save a group of stock locations
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/products/stock/groups/{group}
+    /// </para>
+    /// <para>
+    /// Arguments: client, group, name, places, rev, apply, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SaveStockLocationGroupAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/products/stock/groups/{group}", "p:client", "p:group", "b:name", "b:places", "b:rev", "b:apply", "extra"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Remove a group of stock locations
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// DELETE /clients/{client}/products/stock/groups/{group}
+    /// </para>
+    /// <para>
+    /// Arguments: client, group.
+    /// </para>
+    /// </remarks>
+    public Task<Response> RemoveStockLocationGroupAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("DELETE", "/clients/{client}/products/stock/groups/{group}", "p:client", "p:group"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List stock by location
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/products/stock/by-location
+    /// </para>
+    /// <para>
+    /// Arguments: client, search, location, offset, order_by, dir, format, part, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListStockByLocationAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/products/stock/by-location", "p:client", "q:search", "q:location", "q:offset", "q:order_by", "q:dir", "q:format", "q:part", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListStockByLocationAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterStockByLocationAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListStockByLocationAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// List items whose stock isn't counted
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/products/stock/left-out
+    /// </para>
+    /// <para>
+    /// Arguments: client, source, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListStockLeftOutAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/products/stock/left-out", "p:client", "q:source", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListStockLeftOutAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterStockLeftOutAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListStockLeftOutAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Choose where stock, prices and tracking come from
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/products/stock/sources
+    /// </para>
+    /// <para>
+    /// Arguments: client, accept, lost, stock, price, tracking, rev, apply, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SaveStockSourcesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/products/stock/sources", "p:client", "b:accept", "b:lost", "b:stock", "b:price", "b:tracking", "b:rev", "b:apply", "extra"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Choose a selling account's stock
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// PUT /clients/{client}/products/stock/accounts/{selling_account}
+    /// </para>
+    /// <para>
+    /// Arguments: client, selling_account, stock, price, way, places, map, each, send_to, safety, share, cap, stop_at, rev, apply, extraBody.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SaveSellingAccountStockAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("PUT", "/clients/{client}/products/stock/accounts/{selling_account}", "p:client", "p:selling_account", "b:stock", "b:price", "b:way", "b:places", "b:map", "b:each", "b:send_to", "b:safety", "b:share", "b:cap", "b:stop_at", "b:rev", "b:apply", "extra"), args, options, cancellationToken);
 
     /// <summary>
     /// Dismiss or reopen an ad finding
@@ -12208,6 +12958,281 @@ public sealed class AdminClient : BaseClient
     public Task<Response> UpdateCallTrackingWebsiteAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
         CallAsync(Operation.Of("PATCH", "/clients/{client}/calls/websites/{website}", "p:client", "p:website", "b:enabled", "b:swap_numbers", "b:swap_class", "b:keep_class", "b:hold_minutes", "b:pool_paid_only", "b:caller_matching", "b:call_tail_minutes", "b:call_cooldown_minutes", "b:caller_keep_months", "b:auto_pool", "b:auto_pool_budget", "b:confirm", "extra"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List marketplace orders
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/orders
+    /// </para>
+    /// <para>
+    /// Arguments: client, from, to, q, account, status, held, late, due, ship_by, label, state, country, min_total, max_total, compared, back, part_left, stuck, passing, way, route, missing, placeholder, refunded, returned, cancelled, skipped_in, sort, dir, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListMarketplaceOrdersAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/orders", "p:client", "q:from", "q:to", "q:q", "q:account", "q:status", "q:held", "q:late", "q:due", "q:ship_by", "q:label", "q:state", "q:country", "q:min_total", "q:max_total", "q:compared", "q:back", "q:part_left", "q:stuck", "q:passing", "q:way", "q:route", "q:missing", "q:placeholder", "q:refunded", "q:returned", "q:cancelled", "q:skipped_in", "q:sort", "q:dir", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListMarketplaceOrdersAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterMarketplaceOrdersAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListMarketplaceOrdersAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Get a marketplace order
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/orders/one
+    /// </para>
+    /// <para>
+    /// Arguments: client, ref, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetMarketplaceOrderAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/orders/one", "p:client", "q:ref", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Get the orders that need a person
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/orders/today
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetOrdersTodayAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/orders/today", "p:client", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List the selling accounts
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/orders/accounts
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListSellingAccountsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/orders/accounts", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListSellingAccountsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterSellingAccountsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListSellingAccountsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Get order labels, hold rules and outcomes
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/orders/setup
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetOrderSetupAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/orders/setup", "p:client", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Save an order label
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/orders/labels
+    /// </para>
+    /// <para>
+    /// Arguments: client, id, version, name, color.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SaveOrderLabelAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/orders/labels", "p:client", "b:id", "b:version", "b:name", "b:color", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Save an order hold rule
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/orders/rules
+    /// </para>
+    /// <para>
+    /// Arguments: client, id, version, name, on, accounts, countries, states, total_over, currency, unmatched, address.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SaveOrderHoldRuleAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/orders/rules", "p:client", "b:id", "b:version", "b:name", "b:on", "b:accounts", "b:countries", "b:states", "b:total_over", "b:currency", "b:unmatched", "b:address", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Try an order hold rule
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/orders/rules/preview
+    /// </para>
+    /// <para>
+    /// Arguments: client, name, on, accounts, countries, states, total_over, currency, unmatched, address.
+    /// </para>
+    /// </remarks>
+    public Task<Response> PreviewOrderHoldRuleAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/orders/rules/preview", "p:client", "b:name", "b:on", "b:accounts", "b:countries", "b:states", "b:total_over", "b:currency", "b:unmatched", "b:address"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Label, hold or release orders
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/orders/mark
+    /// </para>
+    /// <para>
+    /// Arguments: client, action, value, refs, filter, count.
+    /// </para>
+    /// </remarks>
+    public Task<Response> MarkMarketplaceOrdersAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/orders/mark", "p:client", "b:action", "b:value", "b:refs", "b:filter", "b:count", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Note an order's outcome
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/orders/outcome
+    /// </para>
+    /// <para>
+    /// Arguments: client, ref, choice, amount, currency, day.
+    /// </para>
+    /// </remarks>
+    public Task<Response> SetOrderOutcomeAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/orders/outcome", "p:client", "b:ref", "b:choice", "b:amount", "b:currency", "b:day", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Compare orders with today's copies again
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/orders/compare
+    /// </para>
+    /// <para>
+    /// Arguments: client, ref, refs, filter.
+    /// </para>
+    /// </remarks>
+    public Task<Response> CompareMarketplaceOrdersAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/orders/compare", "p:client", "b:ref", "b:refs", "b:filter", "key"), args, options, cancellationToken);
+
+    /// <summary>
+    /// List changes to many orders
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/orders/runs
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListOrderRunsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/orders/runs", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListOrderRunsAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterOrderRunsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListOrderRunsAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// List the order routes
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/orders/routes
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields, limit, cursor.
+    /// </para>
+    /// </remarks>
+    public Task<Response> ListOrderRoutesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/orders/routes", "p:client", "q:fields", "q:limit", "q:cursor"), args, options, cancellationToken);
+
+    /// <summary>Every item of ListOrderRoutesAsync, fetching page after page as the loop asks for them.</summary>
+    public IAsyncEnumerable<JsonNode?> IterOrderRoutesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        PaginateAsync(p => ListOrderRoutesAsync(p, options, cancellationToken), null, args, cancellationToken);
+
+    /// <summary>
+    /// Try an order route
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// POST /clients/{client}/orders/routes/preview
+    /// </para>
+    /// <para>
+    /// Arguments: client, id, name, accounts, countries, states, labels, sku_is, sku_starts, sku_lines, total_from, total_to, currency, to, data_source.
+    /// </para>
+    /// </remarks>
+    public Task<Response> PreviewOrderRouteAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("POST", "/clients/{client}/orders/routes/preview", "p:client", "b:id", "b:name", "b:accounts", "b:countries", "b:states", "b:labels", "b:sku_is", "b:sku_starts", "b:sku_lines", "b:total_from", "b:total_to", "b:currency", "b:to", "b:data_source"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Get a route's earlier versions
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/orders/routes/history
+    /// </para>
+    /// <para>
+    /// Arguments: client, route, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetOrderRouteHistoryAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/orders/routes/history", "p:client", "q:route", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Get the details stores need and marketplaces leave out
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/orders/missing
+    /// </para>
+    /// <para>
+    /// Arguments: client, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetOrderMissingDetailsAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/orders/missing", "p:client", "q:fields"), args, options, cancellationToken);
+
+    /// <summary>
+    /// Get what a marketplace account calls the carriers
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// GET /clients/{client}/orders/accounts/carriers
+    /// </para>
+    /// <para>
+    /// Arguments: client, account, fields.
+    /// </para>
+    /// </remarks>
+    public Task<Response> GetAccountCarrierNamesAsync(object? args = null, RequestOptions? options = null,
+        CancellationToken cancellationToken = default) =>
+        CallAsync(Operation.Of("GET", "/clients/{client}/orders/accounts/carriers", "p:client", "q:account", "q:fields"), args, options, cancellationToken);
 
     /// <summary>
     /// Get what Data Mapper rules can use
@@ -13762,12 +14787,12 @@ public sealed class AdminClient : BaseClient
     /// POST /agencies/{agency}/services/{service}/bulk
     /// </para>
     /// <para>
-    /// Arguments: agency, service, async, clients, on.
+    /// Arguments: agency, service, async, clients, on, new_clients.
     /// </para>
     /// </remarks>
     public Task<Response> SetAgencyClientsServiceAsync(object? args = null, RequestOptions? options = null,
         CancellationToken cancellationToken = default) =>
-        CallAsync(Operation.Of("POST", "/agencies/{agency}/services/{service}/bulk", "p:agency", "p:service", "b:async", "b:clients", "b:on", "key"), args, options, cancellationToken);
+        CallAsync(Operation.Of("POST", "/agencies/{agency}/services/{service}/bulk", "p:agency", "p:service", "b:async", "b:clients", "b:on", "b:new_clients", "key"), args, options, cancellationToken);
 
     /// <summary>
     /// List SEO projects
